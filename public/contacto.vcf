@@ -1,0 +1,10 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Perez;Juan Jesus;;;
+FN:Juan Jesus Perez
+ORG:Creators SRV
+TITLE:Tec. Administrador
+TEL;TYPE=CELL,VOICE:+5493878595719
+EMAIL;TYPE=PREF,INTERNET:juanjesusgrvch@gmail.com
+URL:https://juan-jesus-bento-vercel.vercel.app
+END:VCARD
