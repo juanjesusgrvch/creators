@@ -330,7 +330,7 @@ const Block = ({ block }: { block: BlockData }) => {
 
 // Profile data
 const profile = {"name":"Juan Jesus","bio":"Especialista en Negocios Digitales\nDesarrollo, Marketing y Ventas","avatarUrl":"/assets/avatar.png","theme":"light","primaryColor":"blue","showBranding":true,"analytics":{"enabled":false,"supabaseUrl":""},"socialAccounts":[]}
-const blocks: BlockData[] = [{"id":"4iko14fpg","type":BlockType.SOCIAL,"title":"Instagram","content":"https://www.instagram.com/juanjesusgrvch/","colSpan":1,"rowSpan":2,"color":"bg-red-500","textColor":"text-white","gridColumn":1,"gridRow":1,"socialPlatform":"instagram","socialHandle":"juanjesusgrvch","subtext":"@juanjesusgrvch"},{"id":"k2kiuetri","type":BlockType.SOCIAL,"title":"LinkedIn","content":"https://www.linkedin.com/in/juan-jesus-perez-gurevich-a0b14b10a/","colSpan":1,"rowSpan":2,"color":"bg-blue-500","textColor":"text-brand","gridColumn":2,"gridRow":1,"socialPlatform":"linkedin","socialHandle":"juan-jesus-perez-gurevich-a0b14b10a","subtext":"juan-jesus-perez-gurevich-a0b14b10a"},{"id":"zl3ksvlb2","type":BlockType.SOCIAL,"title":"GitHub","content":"https://github.com/juanejesusgrvch","colSpan":1,"rowSpan":2,"color":"bg-violet-500","textColor":"text-brand","gridColumn":3,"gridRow":1,"socialPlatform":"github","socialHandle":"juanejesusgrvch","subtext":"@juanejesusgrvch"},{"id":"jg54gyxoy","type":BlockType.SOCIAL,"title":"WhatsApp","content":"https://wa.me/%2B5493878595719","colSpan":1,"rowSpan":2,"color":"bg-emerald-500","textColor":"text-brand","gridColumn":4,"gridRow":1,"socialPlatform":"whatsapp","socialHandle":"+5493878595719","subtext":"+5493878595719"}]
+const blocks: BlockData[] = [{"id":"4iko14fpg","type":BlockType.SOCIAL,"title":"Instagram","content":"https://www.instagram.com/juanjesusgrvch/","colSpan":1,"rowSpan":2,"color":"bg-red-500","textColor":"text-white","gridColumn":1,"gridRow":1,"socialPlatform":"instagram","socialHandle":"juanjesusgrvch","subtext":"@juanjesusgrvch"},{"id":"k2kiuetri","type":BlockType.SOCIAL,"title":"LinkedIn","content":"https://www.linkedin.com/in/juan-jesus-perez-gurevich-a0b14b10a/","colSpan":1,"rowSpan":2,"color":"bg-blue-500","textColor":"text-brand","gridColumn":2,"gridRow":1,"socialPlatform":"linkedin","socialHandle":"juan-jesus-perez-gurevich-a0b14b10a","subtext":"juan-jesus-perez-gurevich-a0b14b10a"},{"id":"zl3ksvlb2","type":BlockType.SOCIAL,"title":"GitHub","content":"https://github.com/juanjesusgrvch","colSpan":1,"rowSpan":2,"color":"bg-violet-500","textColor":"text-brand","gridColumn":3,"gridRow":1,"socialPlatform":"github","socialHandle":"juanjesusgrvch","subtext":"@juanjesusgrvch"},{"id":"jg54gyxoy","type":BlockType.SOCIAL,"title":"WhatsApp","content":"https://wa.me/%2B5493878595719","colSpan":1,"rowSpan":2,"color":"bg-emerald-500","textColor":"text-brand","gridColumn":4,"gridRow":1,"socialPlatform":"whatsapp","socialHandle":"+5493878595719","subtext":"+5493878595719"}]
 
 // Analytics hook (uses Edge Function - no API keys exposed)
 const useAnalytics = () => {
@@ -387,69 +387,113 @@ const sortedBlocks = [...blocks].sort((a, b) => {
 })
 
 const galleryPhotos = [
-  { local: '/images/web_contacto.jpeg', alt: 'Diseño web', caption: 'Web Empresarial', comment: 'Landing Page personalizada para empresas, Reúne información de servicios y formas de contacto en un solo lugar. Optimizada con técnicas de UX/UI para que las personas encuentren rápido lo que necesitan y puedan consultar sin vueltas. Se implementan sistemas de autenticación, ciberseguridad anti-spam y posicionamiento SEO' },
-  { local: '/images/sistema_finanzas_personales.jpeg', alt: 'Sistema de finanzas personales', caption: 'Sistema para Finanzas Personales', comment: 'Organiza ingresos y gastos para entender mejor el movimiento del dinero. El Usuario puede planificar con más claridad y tomar decisiones con información a mano. Se integra la inteligencia artificial en la recepcion de datos para que el Usuario no tenga necesidad de escribir a mano' },
-  { local: '/images/stock_inventario_legumbres.jpeg', alt: 'Sistema de inventario de legumbres', caption: 'Stock de Inventario de Materia Prima', comment: 'Registra existencias, movimientos y salidas de productos. Esto facilita saber qué hay disponible y cuántos envases se disponen para analizar cada operación para mantener el flujo de inventario más ordenado y segmentado por cliente.' },
-  { local: '/images/sistema_logistica_granos.jpeg', alt: 'Sistema de Logística de Carga de Mercadería', caption: 'Logística de Carga de Mercadería', comment: 'Centraliza el seguimiento de cargas y entregas. El equipo gana visibilidad sobre cada operación y puede coordinar mejor la operación dentro de una planta de procesamiento.' },
-  { local: '/images/sistema_laboratorio_analisis.jpeg', alt: 'Sistema de análisis de laboratorio', caption: 'Sistema para Análisis de Laboratorio', comment: 'Ordena muestras y análisis de defectos dentro de un mismo flujo. Ayuda al laboratorio a seguir cada producto como legumbres, granos, semillas o cereales y permite analizar a través del tiempo la calidad de la mercadería.' },
-  { local: '/images/sistema_resenas_online.jpeg', alt: 'Sistema de reseñas online', caption: 'Gestión de Reseñas Online', comment: 'Reúne opiniones y redirecciona reseñas negativas para evitar que impacten en su página de Google Maps y cuidar mejor la imagen de su negocio. Añade funciones útiles como un catalogo para productos y promociones' },
+  { local: '/images/web_contacto.jpeg', alt: 'Diseño web', caption: 'Página Web Empresarial', comment: 'Landing Page personalizada para empresas, Reúne información de servicios y formas de contacto en un solo lugar. Optimizada con técnicas de UX/UI para que las personas encuentren rápido lo que necesitan y puedan consultar sin vueltas. Se implementan sistemas de autenticación, ciberseguridad anti-spam y posicionamiento SEO' },
+  { local: '/images/sistema_finanzas_personales.jpeg', alt: 'Sistema de finanzas personales', caption: 'Panel de Finanzas Personales', comment: 'Organiza ingresos y gastos para entender mejor el movimiento del dinero. El Usuario puede planificar con más claridad y tomar decisiones con información a mano. Se integra la inteligencia artificial en la recepcion de datos para que el Usuario no tenga necesidad de escribir a mano' },
+  { local: '/images/stock_inventario_legumbres.jpeg', alt: 'Sistema de inventario de Materias Primas', caption: 'Dashboard para Stock de Inventario', comment: 'Registra existencias, movimientos y salidas de productos. Esto facilita saber qué hay disponible y cuántos envases se disponen para analizar cada operación para mantener el flujo de inventario más ordenado y segmentado por cliente.' },
+  { local: '/images/sistema_logistica_granos.jpeg', alt: 'Sistema de Logística de Carga de Mercadería', caption: 'Formulario para Logística de Cargas', comment: 'Centraliza el seguimiento de cargas y entregas. El equipo gana visibilidad sobre cada operación y puede coordinar mejor la operación dentro de una planta de procesamiento.' },
+  { local: '/images/sistema_laboratorio_analisis.jpeg', alt: 'Sistema de análisis de laboratorio', caption: 'Sistema de Análisis en Laboratorio', comment: 'Ordena muestras y análisis de defectos dentro de un mismo flujo. Ayuda al laboratorio a seguir cada producto como legumbres, granos, semillas o cereales y permite analizar a través del tiempo la calidad de la mercadería.' },
+  { local: '/images/sistema_resenas_online.jpeg', alt: 'Sistema de reseñas online', caption: 'Gestión de Reseñas Online', comment: 'Reúne opiniones y redirecciona reseñas negativas para evitar que impacten en su página de Google Maps y cuidar la imagen de su negocio. Se implementan funciones útiles como un catalogo para productos y promociones' },
 ]
 
 export default function App() {
   useAnalytics()
   const galleryLayerRef = useRef<HTMLDivElement>(null)
   const galleryTrackRef = useRef<HTMLDivElement>(null)
-  const galleryDragStart = useRef<{ pointerId: number; x: number } | null>(null)
+  const galleryDragStart = useRef<{ pointerId: number; x: number; startOffset: number; lastX: number; lastAt: number; velocity: number } | null>(null)
   const galleryDidDrag = useRef(false)
   const galleryResumeTimer = useRef<number | undefined>(undefined)
+  const galleryCommitTimer = useRef<number | undefined>(undefined)
   const [activePhoto, setActivePhoto] = useState<(typeof galleryPhotos)[number] | null>(null)
   const [isPhotoZoomed, setIsPhotoZoomed] = useState(false)
   const [isPhotoPanning, setIsPhotoPanning] = useState(false)
+  const [photoScale, setPhotoScale] = useState(1)
   const [photoZoomOrigin, setPhotoZoomOrigin] = useState('50% 50%')
   const [photoPan, setPhotoPan] = useState({ x: 0, y: 0 })
   const photoImageRef = useRef<HTMLImageElement>(null)
+  const photoViewportRef = useRef<HTMLDivElement>(null)
   const photoPanStart = useRef<{ pointerId: number; x: number; y: number; baseX: number; baseY: number } | null>(null)
   const photoDidPan = useRef(false)
+  const photoPointers = useRef(new Map<number, { x: number; y: number }>())
+  const photoPinchStart = useRef<{ distance: number; scale: number } | null>(null)
 
   const startGalleryDrag = (event: React.PointerEvent<HTMLDivElement>) => {
     if (event.pointerType === 'mouse' && event.button !== 0) return
     if (galleryResumeTimer.current !== undefined) window.clearTimeout(galleryResumeTimer.current)
-    galleryDragStart.current = { pointerId: event.pointerId, x: event.clientX }
+    if (galleryCommitTimer.current !== undefined) window.clearTimeout(galleryCommitTimer.current)
+    const layer = galleryLayerRef.current
+    const currentTransform = layer ? window.getComputedStyle(layer).transform : 'none'
+    const startOffset = currentTransform === 'none' ? 0 : new DOMMatrixReadOnly(currentTransform).m41
+    galleryDragStart.current = { pointerId: event.pointerId, x: event.clientX, startOffset, lastX: event.clientX, lastAt: performance.now(), velocity: 0 }
     galleryDidDrag.current = false
     event.currentTarget.setPointerCapture(event.pointerId)
     event.currentTarget.classList.add('is-dragging')
     if (galleryTrackRef.current) galleryTrackRef.current.style.animationPlayState = 'paused'
-    if (galleryLayerRef.current) galleryLayerRef.current.style.transition = 'none'
+    if (layer) {
+      layer.style.transition = 'none'
+      layer.style.transform = `translate3d(${startOffset}px, 0, 0)`
+    }
   }
 
   const moveGalleryDrag = (event: React.PointerEvent<HTMLDivElement>) => {
     if (!galleryDragStart.current || galleryDragStart.current.pointerId !== event.pointerId) return
     const distance = event.clientX - galleryDragStart.current.x
+    const now = performance.now()
+    const elapsed = Math.max(1, now - galleryDragStart.current.lastAt)
+    galleryDragStart.current.velocity = (event.clientX - galleryDragStart.current.lastX) / elapsed
+    galleryDragStart.current.lastX = event.clientX
+    galleryDragStart.current.lastAt = now
     if (Math.abs(distance) > 5) galleryDidDrag.current = true
-    if (galleryLayerRef.current) galleryLayerRef.current.style.transform = `translate3d(${distance}px, 0, 0)`
+    if (galleryLayerRef.current) galleryLayerRef.current.style.transform = `translate3d(${galleryDragStart.current.startOffset + distance}px, 0, 0)`
   }
 
   const endGalleryDrag = (event: React.PointerEvent<HTMLDivElement>) => {
     if (!galleryDragStart.current || galleryDragStart.current.pointerId !== event.pointerId) return
-    const distance = event.clientX - galleryDragStart.current.x
+    const drag = galleryDragStart.current
+    const distance = event.clientX - drag.x
+    const velocityProjection = Math.max(-160, Math.min(160, drag.velocity * 150))
+    const releaseOffset = drag.startOffset + distance + velocityProjection
     galleryDragStart.current = null
     event.currentTarget.classList.remove('is-dragging')
-    if (galleryLayerRef.current) {
-      galleryLayerRef.current.style.transition = 'none'
-      galleryLayerRef.current.style.transform = 'translate3d(0, 0, 0)'
+    const layer = galleryLayerRef.current
+    if (layer) {
+      layer.style.transition = 'transform 520ms cubic-bezier(.18,.9,.32,1.18)'
+      layer.style.transform = `translate3d(${releaseOffset}px, 0, 0)`
     }
-    const track = galleryTrackRef.current
-    const animation = track?.getAnimations()[0]
-    const duration = animation?.effect?.getTiming().duration
-    if (track && animation && typeof duration === 'number' && typeof animation.currentTime === 'number') {
-      const loopWidth = track.getBoundingClientRect().width / 2 + 4
-      animation.currentTime = ((animation.currentTime - distance / loopWidth * duration) % duration + duration) % duration
-    }
+    galleryCommitTimer.current = window.setTimeout(() => {
+      const track = galleryTrackRef.current
+      const animation = track?.getAnimations()[0]
+      const duration = animation?.effect?.getTiming().duration
+      if (track && animation && typeof duration === 'number' && typeof animation.currentTime === 'number') {
+        const loopWidth = track.getBoundingClientRect().width / 2 + 4
+        animation.currentTime = ((animation.currentTime - releaseOffset / loopWidth * duration) % duration + duration) % duration
+      }
+      if (layer) {
+        layer.style.transition = 'none'
+        layer.style.transform = 'translate3d(0, 0, 0)'
+      }
+      galleryCommitTimer.current = undefined
+    }, 530)
     window.setTimeout(() => { galleryDidDrag.current = false }, 0)
     galleryResumeTimer.current = window.setTimeout(() => {
       if (galleryTrackRef.current) galleryTrackRef.current.style.animationPlayState = 'running'
       galleryResumeTimer.current = undefined
     }, 2000)
+  }
+
+  const getPhotoPanBounds = (scale: number, origin = photoZoomOrigin) => {
+    const image = photoImageRef.current
+    const viewport = photoViewportRef.current
+    if (!image || !viewport) return { minX: 0, maxX: 0, minY: 0, maxY: 0 }
+    const [originX = 50, originY = 50] = origin.split(' ').map(value => Number.parseFloat(value))
+    const axisBounds = (viewSize: number, imageSize: number, originPercent: number) => {
+      const start = (viewSize - imageSize) / 2 + imageSize * (originPercent / 100) * (1 - scale)
+      const scaledSize = imageSize * scale
+      if (scaledSize <= viewSize) return { min: 0, max: 0 }
+      return { min: viewSize - start - scaledSize, max: -start }
+    }
+    const x = axisBounds(viewport.clientWidth, image.offsetWidth, originX)
+    const y = axisBounds(viewport.clientHeight, image.offsetHeight, originY)
+    return { minX: x.min, maxX: x.max, minY: y.min, maxY: y.max }
   }
 
   useEffect(() => {
@@ -459,9 +503,12 @@ export default function App() {
         setActivePhoto(null)
         setIsPhotoZoomed(false)
         setIsPhotoPanning(false)
+        setPhotoScale(1)
         setPhotoZoomOrigin('50% 50%')
         setPhotoPan({ x: 0, y: 0 })
         photoPanStart.current = null
+        photoPointers.current.clear()
+        photoPinchStart.current = null
       }
     }
     window.addEventListener('keydown', closeOnEscape)
@@ -469,29 +516,81 @@ export default function App() {
   }, [activePhoto])
 
   const startPhotoPan = (event: React.PointerEvent<HTMLButtonElement>) => {
-    if (!isPhotoZoomed || (event.pointerType === 'mouse' && event.button !== 0)) return
-    photoPanStart.current = { pointerId: event.pointerId, x: event.clientX, y: event.clientY, baseX: photoPan.x, baseY: photoPan.y }
+    if (event.pointerType === 'mouse' && event.button !== 0) return
+    photoPointers.current.set(event.pointerId, { x: event.clientX, y: event.clientY })
     photoDidPan.current = false
-    setIsPhotoPanning(true)
     event.currentTarget.setPointerCapture(event.pointerId)
+    if (photoPointers.current.size >= 2) {
+      const [a, b] = Array.from(photoPointers.current.values()).slice(-2)
+      const distance = Math.max(1, Math.hypot(b.x - a.x, b.y - a.y))
+      photoPinchStart.current = { distance, scale: photoScale }
+      photoPanStart.current = null
+      photoDidPan.current = true
+      setIsPhotoPanning(true)
+      if (photoScale <= 1.01) {
+        const imageRect = photoImageRef.current?.getBoundingClientRect()
+        if (imageRect) {
+          const centerX = (a.x + b.x) / 2
+          const centerY = (a.y + b.y) / 2
+          const x = ((centerX - imageRect.left) / imageRect.width) * 100
+          const y = ((centerY - imageRect.top) / imageRect.height) * 100
+          setPhotoZoomOrigin(`${Math.max(0, Math.min(100, x))}% ${Math.max(0, Math.min(100, y))}%`)
+        }
+        setPhotoPan({ x: 0, y: 0 })
+      }
+      return
+    }
+    photoPinchStart.current = null
+    if (isPhotoZoomed) {
+      photoPanStart.current = { pointerId: event.pointerId, x: event.clientX, y: event.clientY, baseX: photoPan.x, baseY: photoPan.y }
+      setIsPhotoPanning(true)
+    } else {
+      photoPanStart.current = null
+    }
   }
 
   const movePhotoPan = (event: React.PointerEvent<HTMLButtonElement>) => {
+    if (!photoPointers.current.has(event.pointerId)) return
+    photoPointers.current.set(event.pointerId, { x: event.clientX, y: event.clientY })
+    if (photoPointers.current.size >= 2 && photoPinchStart.current) {
+      const [a, b] = Array.from(photoPointers.current.values()).slice(-2)
+      const distance = Math.max(1, Math.hypot(b.x - a.x, b.y - a.y))
+      const nextScale = Math.max(1, Math.min(4, photoPinchStart.current.scale * distance / photoPinchStart.current.distance))
+      setPhotoScale(nextScale)
+      setIsPhotoZoomed(nextScale > 1.01)
+      photoDidPan.current = true
+      if (nextScale <= 1.01) {
+        setPhotoPan({ x: 0, y: 0 })
+      } else {
+        const bounds = getPhotoPanBounds(nextScale)
+        setPhotoPan(current => ({ x: Math.max(bounds.minX, Math.min(bounds.maxX, current.x)), y: Math.max(bounds.minY, Math.min(bounds.maxY, current.y)) }))
+      }
+      return
+    }
     const start = photoPanStart.current
     if (!isPhotoZoomed || !start || start.pointerId !== event.pointerId) return
     const dx = event.clientX - start.x
     const dy = event.clientY - start.y
     if (Math.abs(dx) + Math.abs(dy) > 4) photoDidPan.current = true
-    const image = photoImageRef.current
-    const maxX = image ? (image.offsetWidth * 1.2) / 2 : 0
-    const maxY = image ? (image.offsetHeight * 1.2) / 2 : 0
-    setPhotoPan({ x: Math.max(-maxX, Math.min(maxX, start.baseX + dx)), y: Math.max(-maxY, Math.min(maxY, start.baseY + dy)) })
+    const bounds = getPhotoPanBounds(photoScale)
+    setPhotoPan({ x: Math.max(bounds.minX, Math.min(bounds.maxX, start.baseX + dx)), y: Math.max(bounds.minY, Math.min(bounds.maxY, start.baseY + dy)) })
   }
 
   const endPhotoPan = (event: React.PointerEvent<HTMLButtonElement>) => {
-    if (photoPanStart.current?.pointerId === event.pointerId) {
+    photoPointers.current.delete(event.pointerId)
+    if (photoPinchStart.current) {
+      photoPinchStart.current = null
+      const remaining = Array.from(photoPointers.current.entries())[0]
+      if (remaining && isPhotoZoomed) {
+        photoPanStart.current = { pointerId: remaining[0], x: remaining[1].x, y: remaining[1].y, baseX: photoPan.x, baseY: photoPan.y }
+        setIsPhotoPanning(true)
+      } else {
+        photoPanStart.current = null
+        setIsPhotoPanning(false)
+      }
+    } else if (photoPanStart.current?.pointerId === event.pointerId) {
       photoPanStart.current = null
-      setIsPhotoPanning(false)
+      if (photoPointers.current.size === 0) setIsPhotoPanning(false)
     }
   }
 
@@ -548,6 +647,9 @@ export default function App() {
                         setActivePhoto(photo)
                         setIsPhotoZoomed(false)
                         setIsPhotoPanning(false)
+                        setPhotoScale(1)
+                        setPhotoPan({ x: 0, y: 0 })
+                        setPhotoZoomOrigin('50% 50%')
                       }
                     }}
                   >
@@ -566,10 +668,10 @@ export default function App() {
           <span className="contact-download-hint">VCARD</span>
         </a>
         {activePhoto && (
-          <div className="photo-modal" role="dialog" aria-modal="true" aria-label={activePhoto.caption} onClick={() => { setActivePhoto(null); setIsPhotoZoomed(false); setPhotoPan({ x: 0, y: 0 }); setPhotoZoomOrigin('50% 50%') }}>
-            <button className="photo-modal-close" type="button" aria-label="Cerrar foto" onClick={() => { setActivePhoto(null); setIsPhotoZoomed(false); setPhotoPan({ x: 0, y: 0 }); setPhotoZoomOrigin('50% 50%') }}>×</button>
+          <div className="photo-modal" role="dialog" aria-modal="true" aria-label={activePhoto.caption} onClick={() => { setActivePhoto(null); setIsPhotoZoomed(false); setPhotoScale(1); setIsPhotoPanning(false); setPhotoPan({ x: 0, y: 0 }); setPhotoZoomOrigin('50% 50%'); photoPointers.current.clear(); photoPinchStart.current = null }}>
+            <button className="photo-modal-close" type="button" aria-label="Cerrar foto" onClick={() => { setActivePhoto(null); setIsPhotoZoomed(false); setPhotoScale(1); setIsPhotoPanning(false); setPhotoPan({ x: 0, y: 0 }); setPhotoZoomOrigin('50% 50%'); photoPointers.current.clear(); photoPinchStart.current = null }}>×</button>
             <div className="photo-modal-content" onClick={event => event.stopPropagation()}>
-              <div className="photo-modal-viewport">
+              <div className="photo-modal-viewport" ref={photoViewportRef}>
                 <button
                   type="button"
                         className={`photo-modal-image${isPhotoZoomed ? ' is-zoomed' : ''}${isPhotoPanning ? ' is-panning' : ''}`}
@@ -587,6 +689,7 @@ export default function App() {
                     if (event.detail !== 0 && imageRect && (event.clientX < imageRect.left || event.clientX > imageRect.right || event.clientY < imageRect.top || event.clientY > imageRect.bottom)) return
                     if (isPhotoZoomed) {
                       setIsPhotoZoomed(false)
+                      setPhotoScale(1)
                       setPhotoPan({ x: 0, y: 0 })
                       setPhotoZoomOrigin('50% 50%')
                     } else {
@@ -596,13 +699,14 @@ export default function App() {
                       setPhotoZoomOrigin(`${Math.max(0, Math.min(100, x))}% ${Math.max(0, Math.min(100, y))}%`)
                       setPhotoPan({ x: 0, y: 0 })
                       setIsPhotoZoomed(true)
+                      setPhotoScale(2.2)
                     }
                   }}
                 >
                   <img
                     ref={photoImageRef}
                     className={`photo-modal-photo${isPhotoPanning ? ' is-panning' : ''}`}
-                    style={{ transformOrigin: photoZoomOrigin, transform: `translate3d(${photoPan.x}px, ${photoPan.y}px, 0) scale(${isPhotoZoomed ? 2.2 : 1})` }}
+                    style={{ transformOrigin: photoZoomOrigin, transform: `translate3d(${photoPan.x}px, ${photoPan.y}px, 0) scale(${photoScale})` }}
                     src={activePhoto.local}
                     alt={activePhoto.alt}
                     draggable={false}
@@ -616,7 +720,7 @@ export default function App() {
             </div>
           </div>
         )}
-        <footer className="site-footer"><span>PORTFOLIO ONLINE</span><span>Perez {profile.name}</span></footer>
+        <footer className="site-footer"><span>PORTFOLIO ONLINE</span><span>Desarrollado por Perez {profile.name}</span></footer>
       </main>
     </div>
   )
