@@ -1,5 +1,5 @@
 ﻿import { useState, useEffect, useRef, useCallback } from 'react'
-import { Youtube, Play, Loader2, Linkedin, Phone } from 'lucide-react'
+import { Youtube, Play, Loader2, Linkedin } from 'lucide-react'
 import {
   SiX, SiInstagram, SiTiktok, SiYoutube, SiGithub, SiGitlab,
   SiFacebook, SiTwitch, SiDribbble, SiMedium, SiDevdotto, SiReddit,
@@ -289,7 +289,7 @@ const Block = ({ block }: { block: BlockData }) => {
             </div>
           ) : block.type === BlockType.MAP ? (
             <div className="w-full h-full relative bg-gray-100 overflow-hidden">
-              <iframe width="100%" height="100%" className="opacity-95 grayscale-[20%] group-hover:grayscale-0 transition-all"
+              <iframe width="100%" height="100%" className="opacity-100 transition-all"
                 src={`https://maps.google.com/maps?q=${encodeURIComponent(block.content || 'Paris')}&t=&z=13&ie=UTF8&iwloc=&output=embed`} loading="lazy" sandbox="allow-scripts allow-same-origin" />
               {block.title && <div className="absolute bottom-0 left-0 right-0 p-2 bg-gradient-to-t from-black/60 to-transparent"><p className="font-semibold text-white text-sm">{block.title}</p></div>}
             </div>
@@ -329,8 +329,8 @@ const Block = ({ block }: { block: BlockData }) => {
 
 
 // Profile data
-const profile = {"name":"Juan Jesus","bio":"Especialista en Negocios Digitales\nDesarrollo, Marketing y Ventas","avatarUrl":"/assets/avatar.png","theme":"light","primaryColor":"blue","showBranding":true,"analytics":{"enabled":false,"supabaseUrl":""},"socialAccounts":[]}
-const blocks: BlockData[] = [{"id":"4iko14fpg","type":BlockType.SOCIAL,"title":"Instagram","content":"https://www.instagram.com/juanjesusgrvch/","colSpan":1,"rowSpan":2,"color":"bg-red-500","textColor":"text-white","gridColumn":1,"gridRow":1,"socialPlatform":"instagram","socialHandle":"juanjesusgrvch","subtext":"@juanjesusgrvch"},{"id":"k2kiuetri","type":BlockType.SOCIAL,"title":"LinkedIn","content":"https://www.linkedin.com/in/juan-jesus-perez-gurevich-a0b14b10a/","colSpan":1,"rowSpan":2,"color":"bg-blue-500","textColor":"text-brand","gridColumn":2,"gridRow":1,"socialPlatform":"linkedin","socialHandle":"juan-jesus-perez-gurevich-a0b14b10a","subtext":"juan-jesus-perez-gurevich-a0b14b10a"},{"id":"zl3ksvlb2","type":BlockType.SOCIAL,"title":"GitHub","content":"https://github.com/juanjesusgrvch","colSpan":1,"rowSpan":2,"color":"bg-violet-500","textColor":"text-brand","gridColumn":3,"gridRow":1,"socialPlatform":"github","socialHandle":"juanjesusgrvch","subtext":"@juanjesusgrvch"},{"id":"jg54gyxoy","type":BlockType.SOCIAL,"title":"WhatsApp","content":"https://wa.me/%2B5493878595719","colSpan":1,"rowSpan":2,"color":"bg-emerald-500","textColor":"text-brand","gridColumn":4,"gridRow":1,"socialPlatform":"whatsapp","socialHandle":"+5493878595719","subtext":"+5493878595719"}]
+const profile = {"name":"CREATORS SRV","bio":"Diseñadores de productos\ny servicios digitales para Empresas","avatarUrl":"/assets/avatar.jpeg","theme":"light","primaryColor":"blue","showBranding":true,"analytics":{"enabled":false,"supabaseUrl":""},"socialAccounts":[]}
+const blocks: BlockData[] = [{"id":"jg54gyxoy","type":BlockType.SOCIAL,"title":"WhatsApp","content":"https://wa.me/%2B5493878595575","colSpan":2,"rowSpan":1,"color":"bg-emerald-500","textColor":"text-brand","gridColumn":1,"gridRow":1,"socialPlatform":"whatsapp","socialHandle":"+5493878595719","subtext":"+5493878555957"},{"id":"k2kiuetri","type":BlockType.SOCIAL,"title":"TikTok","content":"https://www.tiktok.com/@creators.srv","colSpan":1,"rowSpan":1,"color":"bg-blue-500","textColor":"text-brand","gridColumn":1,"gridRow":2,"socialPlatform":"tiktok","socialHandle":"creators.srv","subtext":"@creators.srv"},{"id":"4iko14fpg","type":BlockType.SOCIAL,"title":"Instagram","content":"https://www.instagram.com/creators.srv/","colSpan":1,"rowSpan":1,"color":"bg-red-500","textColor":"text-white","gridColumn":2,"gridRow":2,"socialPlatform":"instagram","socialHandle":"creators.srv","subtext":"@creators.srv"}]
 
 // Analytics hook (uses Edge Function - no API keys exposed)
 const useAnalytics = () => {
@@ -389,10 +389,10 @@ const sortedBlocks = [...blocks].sort((a, b) => {
 const galleryPhotos = [
   { local: '/images/web_contacto.jpeg', alt: 'Diseño web', caption: 'Página Web Empresarial', comment: 'Landing Page personalizada para empresas, Reúne información de servicios y formas de contacto en un solo lugar. Optimizada con técnicas de UX/UI para que las personas encuentren rápido lo que necesitan y puedan consultar sin vueltas. Se implementan sistemas de autenticación, ciberseguridad anti-spam y posicionamiento SEO' },
   { local: '/images/sistema_finanzas_personales.jpeg', alt: 'Sistema de finanzas personales', caption: 'Panel de Finanzas Personales', comment: 'Organiza ingresos y gastos para entender mejor el movimiento del dinero. El Usuario puede planificar con más claridad y tomar decisiones con información a mano. Se integra la inteligencia artificial en la recepcion de datos para que el Usuario no tenga necesidad de escribir a mano' },
-  { local: '/images/stock_inventario_legumbres.jpeg', alt: 'Sistema de inventario de Materias Primas', caption: 'Dashboard para Stock de Inventario', comment: 'Registra existencias, movimientos y salidas de productos. Esto facilita saber qué hay disponible y cuántos envases se disponen para analizar cada operación para mantener el flujo de inventario más ordenado y segmentado por cliente.' },
-  { local: '/images/sistema_logistica_granos.jpeg', alt: 'Sistema de Logística de Carga de Mercadería', caption: 'Formulario para Logística de Cargas', comment: 'Centraliza el seguimiento de cargas y entregas. El equipo gana visibilidad sobre cada operación y puede coordinar mejor la operación dentro de una planta de procesamiento.' },
-  { local: '/images/sistema_laboratorio_analisis.jpeg', alt: 'Sistema de análisis de laboratorio', caption: 'Sistema de Análisis en Laboratorio', comment: 'Ordena muestras y análisis de defectos dentro de un mismo flujo. Ayuda al laboratorio a seguir cada producto como legumbres, granos, semillas o cereales y permite analizar a través del tiempo la calidad de la mercadería.' },
-  { local: '/images/sistema_resenas_online.jpeg', alt: 'Sistema de reseñas online', caption: 'Gestión de Reseñas Online', comment: 'Reúne opiniones y redirecciona reseñas negativas para evitar que impacten en su página de Google Maps y cuidar la imagen de su negocio. Se implementan funciones útiles como un catalogo para productos y promociones' },
+  { local: '/images/sistema_resenas_online.jpeg', alt: 'Sistema de reseñas online', caption: 'Sistema de Reseñas Online', comment: 'Reúne opiniones y redirecciona reseñas negativas para evitar que impacten en su página de Google Maps para cuidar la imagen de su negocio. Se implementan funciones útiles como un catalogo para productos, promociones, redes sociales, compartir Wi-Fi o Alias Bancario' },
+  { local: '/images/insignia-alias.jpeg', alt: 'Insignia Alias', caption: 'Insignia de Pared + Alias', comment: 'Diseño de insignia para identificar al Local. Se implementa el Sistema de Reseñas para que los clientes puedan dejar una opinión. Integrado con un chip NFC y código QR que enlaza al Sofware. Ayuda a aumentar el alcance mostrando una imagen de seguridad, confianza y profesionalismo.'},
+  { local: '/images/soporte-alias.jpeg', alt: 'Soporte Alias', caption: 'Soporte de Escritorio + Alias', comment: 'Diseño de soporte para identificar al Local. Se implementa el Sistema de Reseñas para que los clientes puedan dejar una opinión. Integrado con un chip NFC y código QR que enlaza al Sofware. Ayuda a aumentar el alcance mostrando una imagen de seguridad, confianza y profesionalismo.'},
+  { local: '/images/soporte-redes.jpeg', alt: 'Soporte Redes Sociales', caption: 'Soporte de Escritorio Personalizable', comment: 'Diseño de soporte para identificar al Local. Se implementa el Sistema de Reseñas para que los clientes puedan dejar una opinión. Integrado con un chip NFC y código QR que enlaza al Sofware u otro destino. Completamente personalizable para redireccionar a cualquier red social o Menú digital.'},
 ]
 
 export default function App() {
@@ -599,13 +599,13 @@ export default function App() {
   return (
     <div className="site-shell min-h-screen font-sans">
       <div className="ambient-light" aria-hidden="true" />
-      <main className="relative z-10 mx-auto flex min-h-screen w-full max-w-6xl flex-col justify-center px-4 py-10 sm:px-8 lg:px-12">
+      <main className="page-main relative z-10 mx-auto flex min-h-screen w-full max-w-7xl flex-col justify-center px-4 py-10 sm:px-8 lg:px-12">
         <section className="bento-frame">
           <header className="profile-panel">
             <div className="profile-copy">
               <h1>{profile.name}</h1>
               <p>{profile.bio}</p>
-              <div className="profile-meta"><span>CREADOR DIGITAL</span><span>DESARROLLADOR WEB</span><span>DISEÑADOR DE APPS</span><span>TEC. ADMINISTRADOR</span></div>
+              <div className="profile-meta"><span>SOFTWARE DE VENTAS</span><span>MARKETING</span><span>DISEÑO DE APPS</span><span>DESARROLLO DE PRODUCTOS</span></div>
             </div>
             <div className="profile-avatar" style={avatarStyle}>
               <img src={profile.avatarUrl} alt={profile.name} />
@@ -620,10 +620,11 @@ export default function App() {
               </div>
             ))}
           </div>
+          <span className="gallery-kicker">Ingresa en nuestras redes para ver cómo trabjamos día a día</span>
           <section className="gallery-section" aria-label="Galería de fotos">
             <div className="gallery-heading">
-              <div><span className="gallery-kicker">MI BÓVEDA</span><h2>Sistemas y Apps Creadas</h2></div>
-              <span className="gallery-count">06 / 06</span>
+              <div><h2>NUESTROS PRODUCTOS y SERVICIOS</h2><p className="gallery-subtitle">Haz clic para más detalles</p></div>
+              <span className="gallery-count">ver 6</span>
             </div>
             <div
               className="gallery-window"
@@ -662,10 +663,8 @@ export default function App() {
             </div>
           </section>
         </section>
-        <a className="contact-download" href="/contacto.vcf" download="contacto.vcf">
-          <span className="contact-download-icon"><Phone size={17} /></span>
-          <span>Guardar contacto</span>
-          <span className="contact-download-hint">VCARD</span>
+        <a className="contact-download catalog-link" href="https://wa.me/c/5493878595719" target="_blank" rel="noopener noreferrer">
+          <span>PERSONALICEMOS MI PRODUCTO</span>
         </a>
         {activePhoto && (
           <div className="photo-modal" role="dialog" aria-modal="true" aria-label={activePhoto.caption} onClick={() => { setActivePhoto(null); setIsPhotoZoomed(false); setPhotoScale(1); setIsPhotoPanning(false); setPhotoPan({ x: 0, y: 0 }); setPhotoZoomOrigin('50% 50%'); photoPointers.current.clear(); photoPinchStart.current = null }}>
@@ -720,7 +719,7 @@ export default function App() {
             </div>
           </div>
         )}
-        <footer className="site-footer"><span>PORTFOLIO ONLINE</span><span>Desarrollado por Perez {profile.name}</span></footer>
+        <footer className="site-footer"><span>CONTACTANOS YA</span><a className="footer-credit" href="https://juan-jesus-bento-vercel.vercel.app/">Desarrollado por {profile.name}</a></footer>
       </main>
     </div>
   )
