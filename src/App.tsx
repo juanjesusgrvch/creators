@@ -54,7 +54,7 @@ interface BlockData {
 const SOCIAL_PLATFORMS: Record<string, { icon: IconType | LucideIcon; brandColor: string; buildUrl: (h: string) => string }> = {
   x: { icon: SiX, brandColor: '#000000', buildUrl: (h) => `https://x.com/${h}` },
   instagram: { icon: SiInstagram, brandColor: '#E4405F', buildUrl: (h) => `https://instagram.com/${h}` },
-  tiktok: { icon: SiTiktok, brandColor: '#000000', buildUrl: (h) => `https://tiktok.com/@${h}` },
+  tiktok: { icon: SiTiktok, brandColor: '#FFFFFF', buildUrl: (h) => `https://tiktok.com/@${h}` },
   youtube: { icon: SiYoutube, brandColor: '#FF0000', buildUrl: (h) => `https://youtube.com/@${h}` },
   github: { icon: SiGithub, brandColor: '#F4F3F0', buildUrl: (h) => `https://github.com/${h}` },
   gitlab: { icon: SiGitlab, brandColor: '#FC6D26', buildUrl: (h) => `https://gitlab.com/${h}` },
@@ -330,7 +330,7 @@ const Block = ({ block }: { block: BlockData }) => {
 
 // Profile data
 const profile = {"name":"CREATORS SRV","bio":"Diseñadores de productos\ny servicios digitales para Empresas","avatarUrl":"/assets/avatar.jpeg","theme":"light","primaryColor":"blue","showBranding":true,"analytics":{"enabled":false,"supabaseUrl":""},"socialAccounts":[]}
-const blocks: BlockData[] = [{"id":"jg54gyxoy","type":BlockType.SOCIAL,"title":"WhatsApp","content":"https://wa.me/%2B5493878595575","colSpan":2,"rowSpan":1,"color":"bg-emerald-500","textColor":"text-brand","gridColumn":1,"gridRow":1,"socialPlatform":"whatsapp","socialHandle":"+5493878595719","subtext":"+5493878555957"},{"id":"k2kiuetri","type":BlockType.SOCIAL,"title":"TikTok","content":"https://www.tiktok.com/@creators.srv","colSpan":1,"rowSpan":1,"color":"bg-blue-500","textColor":"text-brand","gridColumn":1,"gridRow":2,"socialPlatform":"tiktok","socialHandle":"creators.srv","subtext":"@creators.srv"},{"id":"4iko14fpg","type":BlockType.SOCIAL,"title":"Instagram","content":"https://www.instagram.com/creators.srv/","colSpan":1,"rowSpan":1,"color":"bg-red-500","textColor":"text-white","gridColumn":2,"gridRow":2,"socialPlatform":"instagram","socialHandle":"creators.srv","subtext":"@creators.srv"}]
+const blocks: BlockData[] = [{"id":"jg54gyxoy","type":BlockType.SOCIAL,"title":"WhatsApp","content":"https://wa.me/%2B5493878595554","colSpan":2,"rowSpan":1,"color":"bg-emerald-500","textColor":"text-brand","gridColumn":1,"gridRow":1,"socialPlatform":"whatsapp","socialHandle":"+5493878595554","subtext":"+5493878595554"},{"id":"k2kiuetri","type":BlockType.SOCIAL,"title":"TikTok","content":"https://www.tiktok.com/@creators.485","colSpan":1,"rowSpan":1,"color":"bg-blue-500","textColor":"text-brand","gridColumn":1,"gridRow":2,"socialPlatform":"tiktok","socialHandle":"creators.485","subtext":"@creators.485"},{"id":"4iko14fpg","type":BlockType.SOCIAL,"title":"Instagram","content":"https://www.instagram.com/creators.srv/","colSpan":1,"rowSpan":1,"color":"bg-red-500","textColor":"text-white","gridColumn":2,"gridRow":2,"socialPlatform":"instagram","socialHandle":"creators.srv","subtext":"@creators.srv"}]
 
 // Analytics hook (uses Edge Function - no API keys exposed)
 const useAnalytics = () => {
@@ -425,7 +425,6 @@ export default function App() {
     const startOffset = currentTransform === 'none' ? 0 : new DOMMatrixReadOnly(currentTransform).m41
     galleryDragStart.current = { pointerId: event.pointerId, x: event.clientX, startOffset, lastX: event.clientX, lastAt: performance.now(), velocity: 0 }
     galleryDidDrag.current = false
-    event.currentTarget.setPointerCapture(event.pointerId)
     event.currentTarget.classList.add('is-dragging')
     if (galleryTrackRef.current) galleryTrackRef.current.style.animationPlayState = 'paused'
     if (layer) {
@@ -442,7 +441,10 @@ export default function App() {
     galleryDragStart.current.velocity = (event.clientX - galleryDragStart.current.lastX) / elapsed
     galleryDragStart.current.lastX = event.clientX
     galleryDragStart.current.lastAt = now
-    if (Math.abs(distance) > 5) galleryDidDrag.current = true
+    if (Math.abs(distance) > 5 && !galleryDidDrag.current) {
+      galleryDidDrag.current = true
+      event.currentTarget.setPointerCapture(event.pointerId)
+    }
     if (galleryLayerRef.current) galleryLayerRef.current.style.transform = `translate3d(${galleryDragStart.current.startOffset + distance}px, 0, 0)`
   }
 
@@ -450,17 +452,26 @@ export default function App() {
     if (!galleryDragStart.current || galleryDragStart.current.pointerId !== event.pointerId) return
     const drag = galleryDragStart.current
     const distance = event.clientX - drag.x
-    const velocityProjection = Math.max(-160, Math.min(160, drag.velocity * 150))
-    const releaseOffset = drag.startOffset + distance + velocityProjection
+    const didDrag = galleryDidDrag.current
     galleryDragStart.current = null
     event.currentTarget.classList.remove('is-dragging')
     const layer = galleryLayerRef.current
+    const track = galleryTrackRef.current
+    if (!didDrag) {
+      if (layer) {
+        layer.style.transition = 'none'
+        layer.style.transform = 'translate3d(0, 0, 0)'
+      }
+      if (track) track.style.animationPlayState = ''
+      return
+    }
+    const velocityProjection = Math.max(-160, Math.min(160, drag.velocity * 150))
+    const releaseOffset = drag.startOffset + distance + velocityProjection
     if (layer) {
       layer.style.transition = 'transform 520ms cubic-bezier(.18,.9,.32,1.18)'
       layer.style.transform = `translate3d(${releaseOffset}px, 0, 0)`
     }
     galleryCommitTimer.current = window.setTimeout(() => {
-      const track = galleryTrackRef.current
       const animation = track?.getAnimations()[0]
       const duration = animation?.effect?.getTiming().duration
       if (track && animation && typeof duration === 'number' && typeof animation.currentTime === 'number') {
@@ -475,9 +486,9 @@ export default function App() {
     }, 530)
     window.setTimeout(() => { galleryDidDrag.current = false }, 0)
     galleryResumeTimer.current = window.setTimeout(() => {
-      if (galleryTrackRef.current) galleryTrackRef.current.style.animationPlayState = 'running'
+      if (galleryTrackRef.current) galleryTrackRef.current.style.animationPlayState = ''
       galleryResumeTimer.current = undefined
-    }, 2000)
+    }, 600)
   }
 
   const getPhotoPanBounds = (scale: number, origin = photoZoomOrigin) => {
@@ -663,7 +674,7 @@ export default function App() {
             </div>
           </section>
         </section>
-        <a className="contact-download catalog-link" href="https://wa.me/c/5493878595719" target="_blank" rel="noopener noreferrer">
+        <a className="contact-download catalog-link" href="https://wa.me/c/5493878595554" target="_blank" rel="noopener noreferrer">
           <span>PERSONALICEMOS MI PRODUCTO</span>
         </a>
         {activePhoto && (
