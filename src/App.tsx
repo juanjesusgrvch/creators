@@ -399,6 +399,7 @@ export default function App() {
   useAnalytics()
   const galleryLayerRef = useRef<HTMLDivElement>(null)
   const galleryTrackRef = useRef<HTMLDivElement>(null)
+  const gallerySequenceRef = useRef<HTMLDivElement>(null)
   const galleryDragStart = useRef<{ pointerId: number; x: number; startOffset: number; lastX: number; lastAt: number; velocity: number } | null>(null)
   const galleryDidDrag = useRef(false)
   const galleryResumeTimer = useRef<number | undefined>(undefined)
@@ -415,6 +416,30 @@ export default function App() {
   const photoDidPan = useRef(false)
   const photoPointers = useRef(new Map<number, { x: number; y: number }>())
   const photoPinchStart = useRef<{ distance: number; scale: number } | null>(null)
+
+  useEffect(() => {
+    const track = galleryTrackRef.current
+    const sequence = gallerySequenceRef.current
+    if (!track || !sequence) return
+
+    const updateDuration = () => {
+      const loopWidth = sequence.getBoundingClientRect().width
+      const fallbackDuration = 42
+      const duration = Number.isFinite(loopWidth) && loopWidth >= 120
+        ? Math.max(24, loopWidth / 42)
+        : fallbackDuration
+      track.style.setProperty('--gallery-duration', `${duration}s`)
+    }
+
+    updateDuration()
+    const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(updateDuration) : undefined
+    observer?.observe(sequence)
+    window.addEventListener('resize', updateDuration)
+    return () => {
+      observer?.disconnect()
+      window.removeEventListener('resize', updateDuration)
+    }
+  }, [])
 
   const openGalleryPhoto = (photo: (typeof galleryPhotos)[number]) => {
     setActivePhoto(photo)
@@ -489,7 +514,7 @@ export default function App() {
       const animation = track?.getAnimations()[0]
       const duration = animation?.effect?.getTiming().duration
       if (track && animation && typeof duration === 'number' && typeof animation.currentTime === 'number') {
-        const loopWidth = track.getBoundingClientRect().width / 2 + 4
+        const loopWidth = track.getBoundingClientRect().width / 2
         animation.currentTime = ((animation.currentTime - releaseOffset / loopWidth * duration) % duration + duration) % duration
       }
       if (layer) {
@@ -659,25 +684,33 @@ export default function App() {
               onPointerCancel={endGalleryDrag}
             >
               <div className="gallery-drag-layer" ref={galleryLayerRef}>
-              <div className="gallery-track" ref={galleryTrackRef}>
-                {[...galleryPhotos, ...galleryPhotos].map((photo, index) => (
-                  <button
-                    className="gallery-card"
-                    key={`${photo.local}-${index}`}
-                    data-gallery-index={index % galleryPhotos.length}
-                    type="button"
-                    aria-label={`Ampliar foto: ${photo.caption}`}
-                    aria-hidden={index >= galleryPhotos.length}
-                    tabIndex={index >= galleryPhotos.length ? -1 : 0}
-                    onClick={() => {
-                      if (!galleryDidDrag.current) openGalleryPhoto(photo)
-                    }}
-                  >
-                    <img src={photo.local} alt={photo.alt} loading={index > 2 ? 'lazy' : 'eager'} />
-                    <span className="gallery-caption">{photo.caption}</span>
-                  </button>
-                ))}
-              </div>
+                <div className="gallery-track" ref={galleryTrackRef}>
+                  {[0, 1].map(copyIndex => (
+                    <div
+                      className="gallery-sequence"
+                      key={`gallery-sequence-${copyIndex}`}
+                      ref={copyIndex === 0 ? gallerySequenceRef : undefined}
+                      aria-hidden={copyIndex === 1}
+                    >
+                      {galleryPhotos.map((photo, index) => (
+                        <button
+                          className="gallery-card"
+                          key={`${photo.local}-${copyIndex}`}
+                          data-gallery-index={index}
+                          type="button"
+                          aria-label={`Ampliar foto: ${photo.caption}`}
+                          tabIndex={copyIndex === 1 ? -1 : 0}
+                          onClick={() => {
+                            if (!galleryDidDrag.current) openGalleryPhoto(photo)
+                          }}
+                        >
+                          <img src={photo.local} alt={photo.alt} loading="eager" />
+                          <span className="gallery-caption">{photo.caption}</span>
+                        </button>
+                      ))}
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
           </section>
