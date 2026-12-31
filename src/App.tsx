@@ -416,6 +416,15 @@ export default function App() {
   const photoPointers = useRef(new Map<number, { x: number; y: number }>())
   const photoPinchStart = useRef<{ distance: number; scale: number } | null>(null)
 
+  const openGalleryPhoto = (photo: (typeof galleryPhotos)[number]) => {
+    setActivePhoto(photo)
+    setIsPhotoZoomed(false)
+    setIsPhotoPanning(false)
+    setPhotoScale(1)
+    setPhotoPan({ x: 0, y: 0 })
+    setPhotoZoomOrigin('50% 50%')
+  }
+
   const startGalleryDrag = (event: React.PointerEvent<HTMLDivElement>) => {
     if (event.pointerType === 'mouse' && event.button !== 0) return
     if (galleryResumeTimer.current !== undefined) window.clearTimeout(galleryResumeTimer.current)
@@ -441,7 +450,7 @@ export default function App() {
     galleryDragStart.current.velocity = (event.clientX - galleryDragStart.current.lastX) / elapsed
     galleryDragStart.current.lastX = event.clientX
     galleryDragStart.current.lastAt = now
-    if (Math.abs(distance) > 5 && !galleryDidDrag.current) {
+    if (Math.abs(distance) > 12 && !galleryDidDrag.current) {
       galleryDidDrag.current = true
       event.currentTarget.setPointerCapture(event.pointerId)
     }
@@ -463,6 +472,11 @@ export default function App() {
         layer.style.transform = 'translate3d(0, 0, 0)'
       }
       if (track) track.style.animationPlayState = ''
+      if (event.target === event.currentTarget) {
+        const hit = document.elementFromPoint(event.clientX, event.clientY)?.closest<HTMLButtonElement>('[data-gallery-index]')
+        const photoIndex = Number(hit?.dataset.galleryIndex)
+        if (hit && Number.isInteger(photoIndex) && galleryPhotos[photoIndex]) openGalleryPhoto(galleryPhotos[photoIndex])
+      }
       return
     }
     const velocityProjection = Math.max(-160, Math.min(160, drag.velocity * 150))
@@ -650,19 +664,13 @@ export default function App() {
                   <button
                     className="gallery-card"
                     key={`${photo.local}-${index}`}
+                    data-gallery-index={index % galleryPhotos.length}
                     type="button"
                     aria-label={`Ampliar foto: ${photo.caption}`}
                     aria-hidden={index >= galleryPhotos.length}
                     tabIndex={index >= galleryPhotos.length ? -1 : 0}
                     onClick={() => {
-                      if (!galleryDidDrag.current) {
-                        setActivePhoto(photo)
-                        setIsPhotoZoomed(false)
-                        setIsPhotoPanning(false)
-                        setPhotoScale(1)
-                        setPhotoPan({ x: 0, y: 0 })
-                        setPhotoZoomOrigin('50% 50%')
-                      }
+                      if (!galleryDidDrag.current) openGalleryPhoto(photo)
                     }}
                   >
                     <img src={photo.local} alt={photo.alt} loading={index > 2 ? 'lazy' : 'eager'} />

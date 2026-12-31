@@ -79,7 +79,7 @@ body { margin: 0; min-width: 320px; min-height: 100vh; background: #090909; }
 .gallery-count { padding-bottom: 2px; color: #777570; font-size: 9px; letter-spacing: .12em; }
 .gallery-window { position: relative; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent); }
 .gallery-track { display: flex; width: max-content; gap: 8px; animation: gallery-flow 32s linear infinite; will-change: transform; }
-.gallery-window:hover .gallery-track { animation-play-state: paused; }
+@media (hover: hover) and (pointer: fine) { .gallery-window:hover .gallery-track { animation-play-state: paused; } }
 .gallery-card { position: relative; flex: 0 0 clamp(190px, 23vw, 250px); height: 136px; margin: 0; overflow: hidden; border: 1px solid rgba(255,255,255,.13); border-radius: 12px; background: linear-gradient(135deg, #313131, #111); }
 .gallery-card img { width: 100%; height: 100%; display: block; object-fit: cover; transition: transform .65s cubic-bezier(.2,.8,.2,1); }
 .gallery-card:hover img { transform: scale(1.08); }
@@ -216,7 +216,7 @@ body { margin: 0; min-width: 320px; min-height: 100vh; background: #090909; }
   .profile-copy p { font-size: clamp(14px, 2vw, 17px); line-height: 1.4; }
   .profile-meta { gap: 6px; margin-top: 12px; font-size: 9px; }
   .profile-meta span { min-height: 32px; padding: 6px 8px; }
-  .profile-avatar { aspect-ratio: 1 / 1; }
+  .profile-avatar { align-self: center; aspect-ratio: 1 / 1; margin-block: 12px; }
   .social-cell { height: 72px; }
   .gallery-card { height: 132px; }
 }
@@ -247,4 +247,13 @@ body { margin: 0; min-width: 320px; min-height: 100vh; background: #090909; }
   .gallery-heading h2 { font-size: 14px; }
   .gallery-card { flex-basis: clamp(155px, 42vw, 205px); height: 126px; }
   .site-footer { padding-top: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-track {
+    animation-name: gallery-flow !important;
+    animation-duration: 42s !important;
+    animation-timing-function: linear !important;
+    animation-iteration-count: infinite !important;
+  }
 }
