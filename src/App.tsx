@@ -1,15 +1,13 @@
 ﻿import { useState, useEffect, useRef, useCallback } from 'react'
-import { Youtube, Play, Loader2, Linkedin } from 'lucide-react'
+import { Youtube, Play, Loader2, Linkedin, Globe, Link as LinkIcon } from 'lucide-react'
 import {
   SiX, SiInstagram, SiTiktok, SiYoutube, SiGithub, SiGitlab,
   SiFacebook, SiTwitch, SiDribbble, SiMedium, SiDevdotto, SiReddit,
   SiPinterest, SiThreads, SiBluesky, SiMastodon, SiSubstack, SiPatreon,
   SiKofi, SiBuymeacoffee, SiSnapchat, SiDiscord, SiTelegram, SiWhatsapp,
 } from 'react-icons/si'
-import { Globe, Link as LinkIcon } from 'lucide-react'
 import type { IconType } from 'react-icons'
 import type { LucideIcon } from 'lucide-react'
-
 
 // Types
 enum BlockType {
@@ -22,7 +20,12 @@ enum BlockType {
   SPACER = 'SPACER'
 }
 
-type SocialPlatform = 'x' | 'instagram' | 'tiktok' | 'youtube' | 'github' | 'gitlab' | 'linkedin' | 'facebook' | 'twitch' | 'dribbble' | 'medium' | 'devto' | 'reddit' | 'pinterest' | 'threads' | 'bluesky' | 'mastodon' | 'substack' | 'patreon' | 'kofi' | 'buymeacoffee' | 'website' | 'snapchat' | 'discord' | 'telegram' | 'whatsapp' | 'custom'
+type SocialPlatform =
+  | 'x' | 'instagram' | 'tiktok' | 'youtube' | 'github' | 'gitlab'
+  | 'linkedin' | 'facebook' | 'twitch' | 'dribbble' | 'medium' | 'devto'
+  | 'reddit' | 'pinterest' | 'threads' | 'bluesky' | 'mastodon' | 'substack'
+  | 'patreon' | 'kofi' | 'buymeacoffee' | 'website' | 'snapchat' | 'discord'
+  | 'telegram' | 'whatsapp' | 'custom'
 
 interface BlockData {
   id: string
@@ -48,7 +51,6 @@ interface BlockData {
   socialHandle?: string
   zIndex?: number
 }
-
 
 // Social platforms config
 const SOCIAL_PLATFORMS: Record<string, { icon: IconType | LucideIcon; brandColor: string; buildUrl: (h: string) => string }> = {
@@ -119,7 +121,6 @@ const useTiltEffect = (isEnabled = true) => {
 
   return { elementRef, tiltStyle, handleMouseMove, handleMouseLeave }
 }
-
 
 // Block component
 const Block = ({ block }: { block: BlockData }) => {
@@ -327,12 +328,25 @@ const Block = ({ block }: { block: BlockData }) => {
   )
 }
 
-
 // Profile data
-const profile = {"name":"CREATORS SRV","bio":"Diseñadores de productos\ny servicios digitales para Empresas","avatarUrl":"/assets/avatar.jpeg","theme":"light","primaryColor":"blue","showBranding":true,"analytics":{"enabled":false,"supabaseUrl":""},"socialAccounts":[]}
-const blocks: BlockData[] = [{"id":"jg54gyxoy","type":BlockType.SOCIAL,"title":"WhatsApp","content":"https://wa.me/%2B5493878595554","colSpan":2,"rowSpan":1,"color":"bg-emerald-500","textColor":"text-brand","gridColumn":1,"gridRow":1,"socialPlatform":"whatsapp","socialHandle":"+5493878595554","subtext":"+5493878595554"},{"id":"k2kiuetri","type":BlockType.SOCIAL,"title":"TikTok","content":"https://www.tiktok.com/@creators.485","colSpan":1,"rowSpan":1,"color":"bg-blue-500","textColor":"text-brand","gridColumn":1,"gridRow":2,"socialPlatform":"tiktok","socialHandle":"creators.485","subtext":"@creators.485"},{"id":"4iko14fpg","type":BlockType.SOCIAL,"title":"Instagram","content":"https://www.instagram.com/creators.srv/","colSpan":1,"rowSpan":1,"color":"bg-red-500","textColor":"text-white","gridColumn":2,"gridRow":2,"socialPlatform":"instagram","socialHandle":"creators.srv","subtext":"@creators.srv"}]
+const profile = {
+  name: 'CREATORS SRV',
+  bio: 'Diseñadores de productos\ny servicios digitales para Empresas',
+  avatarUrl: '/assets/avatar.jpeg',
+  theme: 'light',
+  primaryColor: 'blue',
+  showBranding: true,
+  analytics: { enabled: false, supabaseUrl: '' },
+  socialAccounts: [],
+}
 
-// Analytics hook (uses Edge Function - no API keys exposed)
+const blocks: BlockData[] = [
+  { id: 'jg54gyxoy', type: BlockType.SOCIAL, title: 'WhatsApp', content: 'https://wa.me/%2B5493878595554', colSpan: 2, rowSpan: 1, color: 'bg-emerald-500', textColor: 'text-brand', gridColumn: 1, gridRow: 1, socialPlatform: 'whatsapp', socialHandle: '+5493878595554', subtext: '+5493878595554' },
+  { id: 'k2kiuetri', type: BlockType.SOCIAL, title: 'TikTok', content: 'https://www.tiktok.com/@creators.485', colSpan: 1, rowSpan: 1, color: 'bg-blue-500', textColor: 'text-brand', gridColumn: 1, gridRow: 2, socialPlatform: 'tiktok', socialHandle: 'creators.485', subtext: '@creators.485' },
+  { id: '4iko14fpg', type: BlockType.SOCIAL, title: 'Instagram', content: 'https://www.instagram.com/creators.srv/', colSpan: 1, rowSpan: 1, color: 'bg-red-500', textColor: 'text-white', gridColumn: 2, gridRow: 2, socialPlatform: 'instagram', socialHandle: 'creators.srv', subtext: '@creators.srv' },
+]
+
+// Analytics hook
 const useAnalytics = () => {
   useEffect(() => {
     const config = profile.analytics
@@ -358,7 +372,6 @@ const useAnalytics = () => {
         screenW: window.screen?.width,
         screenH: window.screen?.height,
       }
-      // Use Edge Function endpoint (secure - no API keys needed)
       const endpoint = config.supabaseUrl.replace(/\/+$/, '') + '/functions/v1/openbento-analytics-track'
       fetch(endpoint, {
         method: 'POST',
@@ -369,14 +382,9 @@ const useAnalytics = () => {
     }
 
     track('page_view')
-
-    // Note: session_end is not supported by the Edge Function, only page_view and click
-    // If you need session tracking, extend the Edge Function
   }, [])
 }
 
-
-// Sort blocks for mobile
 const sortedBlocks = [...blocks].sort((a, b) => {
   const aRow = a.gridRow ?? 999
   const bRow = b.gridRow ?? 999
@@ -390,31 +398,58 @@ const galleryPhotos = [
   { local: '/images/web_contacto.jpeg', alt: 'Diseño web', caption: 'Página Web Empresarial', comment: 'Landing Page personalizada para empresas, Reúne información de servicios y formas de contacto en un solo lugar. Optimizada con técnicas de UX/UI para que las personas encuentren rápido lo que necesitan y puedan consultar sin vueltas. Se implementan sistemas de autenticación, ciberseguridad anti-spam y posicionamiento SEO' },
   { local: '/images/sistema_finanzas_personales.jpeg', alt: 'Sistema de finanzas personales', caption: 'Panel de Finanzas Personales', comment: 'Organiza ingresos y gastos para entender mejor el movimiento del dinero. El Usuario puede planificar con más claridad y tomar decisiones con información a mano. Se integra la inteligencia artificial en la recepcion de datos para que el Usuario no tenga necesidad de escribir a mano' },
   { local: '/images/sistema_resenas_online.jpeg', alt: 'Sistema de reseñas online', caption: 'Sistema de Reseñas Online', comment: 'Reúne opiniones y redirecciona reseñas negativas para evitar que impacten en su página de Google Maps para cuidar la imagen de su negocio. Se implementan funciones útiles como un catalogo para productos, promociones, redes sociales, compartir Wi-Fi o Alias Bancario' },
-  { local: '/images/insignia-alias.jpeg', alt: 'Insignia Alias', caption: 'Insignia de Pared + Alias', comment: 'Diseño de insignia para identificar al Local. Se implementa el Sistema de Reseñas para que los clientes puedan dejar una opinión. Integrado con un chip NFC y código QR que enlaza al Sofware. Ayuda a aumentar el alcance mostrando una imagen de seguridad, confianza y profesionalismo.'},
-  { local: '/images/soporte-alias.jpeg', alt: 'Soporte Alias', caption: 'Soporte de Escritorio + Alias', comment: 'Diseño de soporte para identificar al Local. Se implementa el Sistema de Reseñas para que los clientes puedan dejar una opinión. Integrado con un chip NFC y código QR que enlaza al Sofware. Ayuda a aumentar el alcance mostrando una imagen de seguridad, confianza y profesionalismo.'},
-  { local: '/images/soporte-redes.jpeg', alt: 'Soporte Redes Sociales', caption: 'Soporte de Escritorio Personalizable', comment: 'Diseño de soporte para identificar al Local. Se implementa el Sistema de Reseñas para que los clientes puedan dejar una opinión. Integrado con un chip NFC y código QR que enlaza al Sofware u otro destino. Completamente personalizable para redireccionar a cualquier red social o Menú digital.'},
+  { local: '/images/insignia-alias.jpeg', alt: 'Insignia Alias', caption: 'Insignia de Pared + Alias', comment: 'Diseño de insignia para identificar al Local. Se implementa el Sistema de Reseñas para que los clientes puedan dejar una opinión. Integrado con un chip NFC y código QR que enlaza al Sofware. Ayuda a aumentar el alcance mostrando una imagen de seguridad, confianza y profesionalismo.' },
+  { local: '/images/soporte-alias.jpeg', alt: 'Soporte Alias', caption: 'Soporte de Escritorio + Alias', comment: 'Diseño de soporte para identificar al Local. Se implementa el Sistema de Reseñas para que los clientes puedan dejar una opinión. Integrado con un chip NFC y código QR que enlaza al Sofware. Ayuda a aumentar el alcance mostrando una imagen de seguridad, confianza y profesionalismo.' },
+  { local: '/images/soporte-redes.jpeg', alt: 'Soporte Redes Sociales', caption: 'Soporte de Escritorio Personalizable', comment: 'Diseño de soporte para identificar al Local. Se implementa el Sistema de Reseñas para que los clientes puedan dejar una opinión. Integrado con un chip NFC y código QR que enlaza al Sofware u otro destino. Completamente personalizable para redireccionar a cualquier red social o Menú digital.' },
 ]
 
-const wrapOffset = (value: number, period: number) => {
-  if (!period || period <= 0) return 0
-  const wrapped = ((value % period) + period) % period
-  return wrapped === 0 ? 0 : wrapped - period
-}
+// 3 copias virtuales posicionadas por tarjeta individual -> cobertura total en móvil y desktop sin crear capas gigantes en Safari iOS
+const GALLERY_COPIES = 3
+const GALLERY_GAP = 10
+const GALLERY_AUTO_SPEED = 40 // px/s
 
-const wrapCenteredOffset = (value: number, period: number) => period > 0 ? -period + wrapOffset(value, period) : 0
+const gallerySlots = Array.from({ length: GALLERY_COPIES }, (_, copyIndex) =>
+  galleryPhotos.map((photo, photoIndex) => ({
+    photo,
+    photoIndex,
+    copyIndex,
+    slotIndex: copyIndex * galleryPhotos.length + photoIndex,
+  }))
+).flat()
+
+const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(max, value))
 
 export default function App() {
   useAnalytics()
+
+  // Gallery refs (sin re-renders en cada frame)
+  const galleryWindowRef = useRef<HTMLDivElement>(null)
   const galleryTrackRef = useRef<HTMLDivElement>(null)
-  const gallerySequenceRef = useRef<HTMLDivElement>(null)
-  const galleryOffsetRef = useRef(0)
-  const galleryGroupWidthRef = useRef(0)
-  const galleryPointerDownRef = useRef(false)
-  const galleryIsDraggingRef = useRef(false)
+  const galleryCardRefs = useRef<Array<HTMLButtonElement | null>>([])
+  const galleryImgRefs = useRef<Array<HTMLImageElement | null>>([])
+  const galleryRatiosRef = useRef<number[]>(galleryPhotos.map(() => 1.25))
+  const galleryOffsetsRef = useRef<number[]>(gallerySlots.map(() => 0))
+  const galleryCycleWidthRef = useRef(0)
+  const galleryMaxCardWidthRef = useRef(260)
+  const galleryScrollRef = useRef(0)
   const galleryInertiaVxRef = useRef(0)
+  const galleryDragVxRef = useRef(0)
+  const gallerySpringPosRef = useRef(0)
+  const gallerySpringVelRef = useRef(0)
+  const galleryDragIntentRef = useRef<'none' | 'pending' | 'horizontal' | 'vertical'>('none')
   const galleryClickBlockedUntilRef = useRef(0)
-  const galleryDragStart = useRef<{ pointerId: number; x: number; startOffset: number; lastX: number; lastAt: number; vx: number } | null>(null)
+  const galleryPointerRef = useRef<{
+    pointerId: number
+    startX: number
+    startY: number
+    lastX: number
+    lastTime: number
+  } | null>(null)
+  const layoutGalleryRef = useRef<() => void>(() => {})
+
+  // Lightbox modal state
   const [activePhoto, setActivePhoto] = useState<(typeof galleryPhotos)[number] | null>(null)
+  const activePhotoOpenRef = useRef(false)
   const [isPhotoZoomed, setIsPhotoZoomed] = useState(false)
   const [isPhotoPanning, setIsPhotoPanning] = useState(false)
   const [photoScale, setPhotoScale] = useState(1)
@@ -427,127 +462,298 @@ export default function App() {
   const photoPointers = useRef(new Map<number, { x: number; y: number }>())
   const photoPinchStart = useRef<{ distance: number; scale: number } | null>(null)
 
-  useEffect(() => {
-    const track = galleryTrackRef.current
-    const sequence = gallerySequenceRef.current
-    if (!track || !sequence) return
-
-    let animationFrame = 0
-    let lastFrameTime = 0
-
-    const paintTrack = () => {
-      track.style.transform = `translate3d(${galleryOffsetRef.current}px, 0, 0)`
-    }
-
-    const updateGroupWidth = () => {
-      const measuredWidth = sequence.getBoundingClientRect().width
-      if (!Number.isFinite(measuredWidth) || measuredWidth <= 0) return
-
-      const previousWidth = galleryGroupWidthRef.current
-      let phase = 0
-      if (previousWidth > 0) {
-        phase = (((-galleryOffsetRef.current - previousWidth) % previousWidth) + previousWidth) % previousWidth / previousWidth
-      }
-      galleryGroupWidthRef.current = measuredWidth
-      galleryOffsetRef.current = -measuredWidth - phase * measuredWidth
-      paintTrack()
-    }
-
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const animate = (time: number) => {
-      if (lastFrameTime === 0) lastFrameTime = time
-      const deltaTime = Math.min(50, Math.max(0, time - lastFrameTime))
-      lastFrameTime = time
-      const groupWidth = galleryGroupWidthRef.current
-      if (prefersReducedMotion.matches) galleryInertiaVxRef.current = 0
-      if (!galleryPointerDownRef.current && !prefersReducedMotion.matches && groupWidth > 0) {
-        if (Math.abs(galleryInertiaVxRef.current) >= 18) {
-          galleryOffsetRef.current = wrapCenteredOffset(galleryOffsetRef.current + galleryInertiaVxRef.current * deltaTime / 1000, groupWidth)
-          galleryInertiaVxRef.current *= Math.exp(-deltaTime / 300)
-        } else {
-          galleryInertiaVxRef.current = 0
-          galleryOffsetRef.current = wrapCenteredOffset(galleryOffsetRef.current - 42 * deltaTime / 1000, groupWidth)
-        }
-      }
-      paintTrack()
-      animationFrame = window.requestAnimationFrame(animate)
-    }
-
-    updateGroupWidth()
-    animationFrame = window.requestAnimationFrame(animate)
-    const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(updateGroupWidth) : undefined
-    observer?.observe(sequence)
-    window.addEventListener('resize', updateGroupWidth)
-    return () => {
-      window.cancelAnimationFrame(animationFrame)
-      observer?.disconnect()
-      window.removeEventListener('resize', updateGroupWidth)
-    }
+  const closeActivePhoto = useCallback(() => {
+    setActivePhoto(null)
+    setIsPhotoZoomed(false)
+    setIsPhotoPanning(false)
+    setPhotoScale(1)
+    setPhotoZoomOrigin('50% 50%')
+    setPhotoPan({ x: 0, y: 0 })
+    photoPanStart.current = null
+    photoPointers.current.clear()
+    photoPinchStart.current = null
   }, [])
 
-  const openGalleryPhoto = (photo: (typeof galleryPhotos)[number]) => {
+  const openGalleryPhoto = useCallback((photo: (typeof galleryPhotos)[number]) => {
     setActivePhoto(photo)
     setIsPhotoZoomed(false)
     setIsPhotoPanning(false)
     setPhotoScale(1)
     setPhotoPan({ x: 0, y: 0 })
     setPhotoZoomOrigin('50% 50%')
-  }
+  }, [])
+
+  // Bloquea el scroll del fondo cuando el modal está abierto y pausa el auto-play
+  useEffect(() => {
+    activePhotoOpenRef.current = Boolean(activePhoto)
+    if (!activePhoto) return
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') closeActivePhoto()
+    }
+    window.addEventListener('keydown', closeOnEscape)
+    return () => {
+      document.body.style.overflow = prevOverflow
+      window.removeEventListener('keydown', closeOnEscape)
+    }
+  }, [activePhoto, closeActivePhoto])
+
+  // Motor principal del carrusel infinito con soporte nativo 4:5 y 16:9 + drag elástico
+  useEffect(() => {
+    const windowEl = galleryWindowRef.current
+    const trackEl = galleryTrackRef.current
+    if (!windowEl || !trackEl) return
+
+    const paintCards = () => {
+      const cycleWidth = galleryCycleWidthRef.current
+      if (cycleWidth <= 0) return
+
+      const wrapMargin = galleryMaxCardWidthRef.current + 48
+      const scroll = galleryScrollRef.current
+      const spring = gallerySpringPosRef.current
+      const hasElastic = Math.abs(spring) > 0.06
+      const skewDeg = clamp(-spring * 0.16, -3.2, 3.2)
+      const stretchX = 1 + Math.min(0.048, Math.abs(spring) * 0.0024)
+      const elasticGapDelta = clamp(Math.abs(spring) * 0.18, 0, 4)
+
+      for (let i = 0; i < gallerySlots.length; i++) {
+        const card = galleryCardRefs.current[i]
+        if (!card) continue
+        const baseOffset = galleryOffsetsRef.current[i]
+        let x = ((baseOffset + scroll) % cycleWidth + cycleWidth) % cycleWidth
+        if (x > cycleWidth - wrapMargin) {
+          x -= cycleWidth
+        }
+        // Ligero desplazamiento extra según dirección del tirón para sensación elástica
+        const elasticNudge = hasElastic ? Math.sign(spring) * elasticGapDelta * 0.25 : 0
+        card.style.transform = hasElastic
+          ? `translate3d(${(x + elasticNudge).toFixed(2)}px, 0, 0) skewX(${skewDeg.toFixed(2)}deg) scaleX(${stretchX.toFixed(4)})`
+          : `translate3d(${x.toFixed(2)}px, 0, 0)`
+      }
+    }
+
+    const layoutGallery = () => {
+      const viewW = windowEl.clientWidth || window.innerWidth || 375
+      const cardH = trackEl.clientHeight || 190
+      // Espacio reservado para el caption + paddings verticales de la tarjeta
+      const captionAndPadding = 40
+      const mediaH = Math.max(96, cardH - captionAndPadding)
+      const minCardW = Math.max(134, Math.round(mediaH * 0.8))
+      const maxCardW = Math.max(minCardW + 40, Math.min(360, Math.round(viewW * 0.82)))
+
+      let cursor = 0
+      let maxW = minCardW
+      const offsets: number[] = new Array(gallerySlots.length)
+
+      for (let i = 0; i < gallerySlots.length; i++) {
+        const { photoIndex } = gallerySlots[i]
+        const ratio = galleryRatiosRef.current[photoIndex] || 1.25
+        // Ancho exacto según formato real (4:5 o 16:9) + 12px de aire lateral
+        const idealW = Math.round(mediaH * ratio) + 12
+        const cardW = clamp(idealW, minCardW, maxCardW)
+
+        const card = galleryCardRefs.current[i]
+        if (card) {
+          card.style.width = `${cardW}px`
+        }
+        offsets[i] = cursor
+        cursor += cardW + GALLERY_GAP
+        if (cardW > maxW) maxW = cardW
+      }
+
+      const prevCycle = galleryCycleWidthRef.current
+      if (prevCycle > 0 && cursor > 0) {
+        // Conserva la fase visual exacta al redimensionar o rotar pantalla
+        const normalized = ((galleryScrollRef.current % prevCycle) + prevCycle) % prevCycle
+        galleryScrollRef.current = (normalized / prevCycle) * cursor
+      }
+
+      galleryOffsetsRef.current = offsets
+      galleryCycleWidthRef.current = cursor
+      galleryMaxCardWidthRef.current = maxW
+      paintCards()
+    }
+
+    layoutGalleryRef.current = layoutGallery
+
+    // Leer dimensiones de imágenes que ya estuvieran cacheadas al montar
+    for (let i = 0; i < galleryPhotos.length; i++) {
+      const img = galleryImgRefs.current[i]
+      if (img && img.complete && img.naturalWidth > 0 && img.naturalHeight > 0) {
+        galleryRatiosRef.current[i] = img.naturalWidth / img.naturalHeight
+      }
+    }
+
+    layoutGallery()
+
+    // Evita que Safari/Notion robe el gesto cuando ya confirmamos arrastre horizontal
+    const preventHorizontalTouchScroll = (event: TouchEvent) => {
+      if (galleryDragIntentRef.current === 'horizontal') {
+        event.preventDefault()
+      }
+    }
+    windowEl.addEventListener('touchmove', preventHorizontalTouchScroll, { passive: false })
+
+    const handleWindowPointerMove = (event: PointerEvent) => {
+      const pointer = galleryPointerRef.current
+      if (!pointer || pointer.pointerId !== event.pointerId) return
+
+      const dx = event.clientX - pointer.startX
+      const dy = event.clientY - pointer.startY
+
+      if (galleryDragIntentRef.current === 'pending') {
+        if (Math.abs(dy) > 8 && Math.abs(dy) > Math.abs(dx) * 1.15) {
+          galleryDragIntentRef.current = 'vertical'
+          galleryPointerRef.current = null
+          windowEl.classList.remove('is-dragging')
+          return
+        }
+        if (Math.abs(dx) > 6 && Math.abs(dx) >= Math.abs(dy)) {
+          galleryDragIntentRef.current = 'horizontal'
+          windowEl.classList.add('is-dragging')
+          pointer.lastX = event.clientX
+          pointer.lastTime = performance.now()
+          return
+        }
+        return
+      }
+
+      if (galleryDragIntentRef.current !== 'horizontal') return
+
+      const now = performance.now()
+      const stepX = event.clientX - pointer.lastX
+      const dtMs = Math.max(4, now - pointer.lastTime)
+      pointer.lastX = event.clientX
+      pointer.lastTime = now
+
+      const instantVx = clamp((stepX / dtMs) * 1000, -2400, 2400)
+      galleryDragVxRef.current = galleryDragVxRef.current * 0.45 + instantVx * 0.55
+      galleryScrollRef.current += stepX
+      paintCards()
+    }
+
+    const finishPointerDrag = (event: PointerEvent) => {
+      const pointer = galleryPointerRef.current
+      if (!pointer || pointer.pointerId !== event.pointerId) return
+
+      const wasHorizontal = galleryDragIntentRef.current === 'horizontal'
+      galleryPointerRef.current = null
+      galleryDragIntentRef.current = 'none'
+      windowEl.classList.remove('is-dragging')
+
+      if (wasHorizontal) {
+        galleryClickBlockedUntilRef.current = performance.now() + 260
+        // Transfiere la velocidad del dedo a la inercia elástica al soltar
+        galleryInertiaVxRef.current = clamp(galleryDragVxRef.current, -2200, 2200)
+      }
+      galleryDragVxRef.current = 0
+    }
+
+    window.addEventListener('pointermove', handleWindowPointerMove)
+    window.addEventListener('pointerup', finishPointerDrag)
+    window.addEventListener('pointercancel', finishPointerDrag)
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    let animationFrame = 0
+    let lastFrameTime = 0
+
+    const animate = (time: number) => {
+      if (lastFrameTime === 0) lastFrameTime = time
+      const dt = Math.min(0.05, Math.max(0.001, (time - lastFrameTime) / 1000))
+      lastFrameTime = time
+
+      const isDraggingHorizontal = galleryDragIntentRef.current === 'horizontal'
+      let targetElastic = 0
+
+      if (isDraggingHorizontal) {
+        // Estiramiento elástico proporcional a la fuerza del arrastre
+        targetElastic = clamp(galleryDragVxRef.current * 0.015, -20, 20)
+        // Decae suavemente si el usuario mantiene el dedo quieto apoyado
+        galleryDragVxRef.current *= Math.exp(-10 * dt)
+      } else {
+        if (Math.abs(galleryInertiaVxRef.current) > 4) {
+          galleryScrollRef.current += galleryInertiaVxRef.current * dt
+          galleryInertiaVxRef.current *= Math.exp(-3.4 * dt)
+          targetElastic = clamp(galleryInertiaVxRef.current * 0.006, -10, 10)
+        } else {
+          galleryInertiaVxRef.current = 0
+          if (!prefersReducedMotion.matches && !activePhotoOpenRef.current && galleryCycleWidthRef.current > 0) {
+            galleryScrollRef.current -= GALLERY_AUTO_SPEED * dt
+          }
+        }
+      }
+
+      // Resorte armónico amortiguado con sub-pasos estables para el rebote elástico
+      const subSteps = Math.max(1, Math.ceil(dt / 0.016))
+      const subDt = dt / subSteps
+      const stiffness = 190
+      const damping = 15
+      for (let s = 0; s < subSteps; s++) {
+        const force = (targetElastic - gallerySpringPosRef.current) * stiffness
+        gallerySpringVelRef.current += (force - gallerySpringVelRef.current * damping) * subDt
+        gallerySpringPosRef.current += gallerySpringVelRef.current * subDt
+      }
+      if (!isDraggingHorizontal && Math.abs(targetElastic) < 0.01 && Math.abs(gallerySpringPosRef.current) < 0.04 && Math.abs(gallerySpringVelRef.current) < 0.04) {
+        gallerySpringPosRef.current = 0
+        gallerySpringVelRef.current = 0
+      }
+
+      // Mantiene el acumulador numérico acotado
+      const cycle = galleryCycleWidthRef.current
+      if (cycle > 0 && Math.abs(galleryScrollRef.current) > cycle * 10) {
+        galleryScrollRef.current = ((galleryScrollRef.current % cycle) + cycle) % cycle
+      }
+
+      paintCards()
+      animationFrame = window.requestAnimationFrame(animate)
+    }
+
+    animationFrame = window.requestAnimationFrame(animate)
+
+    const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(layoutGallery) : undefined
+    observer?.observe(windowEl)
+    observer?.observe(trackEl)
+    window.addEventListener('resize', layoutGallery)
+    window.addEventListener('orientationchange', layoutGallery)
+
+    return () => {
+      window.cancelAnimationFrame(animationFrame)
+      observer?.disconnect()
+      windowEl.removeEventListener('touchmove', preventHorizontalTouchScroll)
+      window.removeEventListener('pointermove', handleWindowPointerMove)
+      window.removeEventListener('pointerup', finishPointerDrag)
+      window.removeEventListener('pointercancel', finishPointerDrag)
+      window.removeEventListener('resize', layoutGallery)
+      window.removeEventListener('orientationchange', layoutGallery)
+    }
+  }, [])
+
+  const handleGalleryImageLoad = useCallback((photoIndex: number, img: HTMLImageElement) => {
+    if (!img.naturalWidth || !img.naturalHeight) return
+    const ratio = img.naturalWidth / img.naturalHeight
+    const prev = galleryRatiosRef.current[photoIndex]
+    if (!prev || Math.abs(prev - ratio) > 0.01) {
+      galleryRatiosRef.current[photoIndex] = ratio
+      layoutGalleryRef.current()
+    }
+  }, [])
 
   const startGalleryDrag = (event: React.PointerEvent<HTMLDivElement>) => {
     if (event.pointerType === 'mouse' && event.button !== 0) return
     galleryInertiaVxRef.current = 0
-    galleryDragStart.current = { pointerId: event.pointerId, x: event.clientX, startOffset: galleryOffsetRef.current, lastX: event.clientX, lastAt: performance.now(), vx: 0 }
-    galleryPointerDownRef.current = true
-    galleryIsDraggingRef.current = false
-  }
-
-  const moveGalleryDrag = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (!galleryDragStart.current || galleryDragStart.current.pointerId !== event.pointerId) return
-    const drag = galleryDragStart.current
-    const distance = event.clientX - drag.x
-    const now = performance.now()
-    const elapsed = Math.max(1, now - drag.lastAt)
-    const sampledVx = (event.clientX - drag.lastX) / elapsed * 1000
-    drag.vx = drag.vx * .65 + sampledVx * .35
-    drag.lastX = event.clientX
-    drag.lastAt = now
-    if (Math.abs(distance) > 8 && !galleryIsDraggingRef.current) {
-      galleryIsDraggingRef.current = true
-      event.currentTarget.classList.add('is-dragging')
-      event.currentTarget.setPointerCapture(event.pointerId)
-    }
-    if (galleryIsDraggingRef.current) {
-      const groupWidth = galleryGroupWidthRef.current
-      galleryOffsetRef.current = wrapCenteredOffset(drag.startOffset + distance, groupWidth)
-      if (galleryTrackRef.current) galleryTrackRef.current.style.transform = `translate3d(${galleryOffsetRef.current}px, 0, 0)`
+    galleryDragVxRef.current = 0
+    galleryDragIntentRef.current = 'pending'
+    galleryPointerRef.current = {
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startY: event.clientY,
+      lastX: event.clientX,
+      lastTime: performance.now(),
     }
   }
 
-  const endGalleryDrag = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (!galleryDragStart.current || galleryDragStart.current.pointerId !== event.pointerId) return
-    const didDrag = galleryIsDraggingRef.current
-    const releaseVx = galleryDragStart.current.vx
-    galleryDragStart.current = null
-    galleryPointerDownRef.current = false
-    galleryIsDraggingRef.current = false
-    event.currentTarget.classList.remove('is-dragging')
-    if (event.type === 'pointercancel') {
-      galleryInertiaVxRef.current = 0
-      return
-    }
-    if (!didDrag) {
-      if (event.target === event.currentTarget) {
-        const hit = document.elementFromPoint(event.clientX, event.clientY)?.closest<HTMLButtonElement>('[data-gallery-index]')
-        const photoIndex = Number(hit?.dataset.galleryIndex)
-        if (hit && Number.isInteger(photoIndex) && galleryPhotos[photoIndex]) openGalleryPhoto(galleryPhotos[photoIndex])
-      }
-      return
-    }
-    galleryInertiaVxRef.current = Math.max(-480, Math.min(480, releaseVx))
-    galleryClickBlockedUntilRef.current = performance.now() + 250
-  }
-
+  // Lightbox zoom & pan helpers
   const getPhotoPanBounds = (scale: number, origin = photoZoomOrigin) => {
     const image = photoImageRef.current
     const viewport = photoViewportRef.current
@@ -564,30 +770,16 @@ export default function App() {
     return { minX: x.min, maxX: x.max, minY: y.min, maxY: y.max }
   }
 
-  useEffect(() => {
-    if (!activePhoto) return
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        setActivePhoto(null)
-        setIsPhotoZoomed(false)
-        setIsPhotoPanning(false)
-        setPhotoScale(1)
-        setPhotoZoomOrigin('50% 50%')
-        setPhotoPan({ x: 0, y: 0 })
-        photoPanStart.current = null
-        photoPointers.current.clear()
-        photoPinchStart.current = null
-      }
-    }
-    window.addEventListener('keydown', closeOnEscape)
-    return () => window.removeEventListener('keydown', closeOnEscape)
-  }, [activePhoto])
-
-  const startPhotoPan = (event: React.PointerEvent<HTMLButtonElement>) => {
+  const startPhotoPan = (event: React.PointerEvent<HTMLDivElement>) => {
     if (event.pointerType === 'mouse' && event.button !== 0) return
     photoPointers.current.set(event.pointerId, { x: event.clientX, y: event.clientY })
     photoDidPan.current = false
-    event.currentTarget.setPointerCapture(event.pointerId)
+    try {
+      event.currentTarget.setPointerCapture(event.pointerId)
+    } catch {
+      // Ignore capture errors on synthetic pointers
+    }
+
     if (photoPointers.current.size >= 2) {
       const [a, b] = Array.from(photoPointers.current.values()).slice(-2)
       const distance = Math.max(1, Math.hypot(b.x - a.x, b.y - a.y))
@@ -602,28 +794,36 @@ export default function App() {
           const centerY = (a.y + b.y) / 2
           const x = ((centerX - imageRect.left) / imageRect.width) * 100
           const y = ((centerY - imageRect.top) / imageRect.height) * 100
-          setPhotoZoomOrigin(`${Math.max(0, Math.min(100, x))}% ${Math.max(0, Math.min(100, y))}%`)
+          setPhotoZoomOrigin(`${clamp(x, 0, 100)}% ${clamp(y, 0, 100)}%`)
         }
         setPhotoPan({ x: 0, y: 0 })
       }
       return
     }
+
     photoPinchStart.current = null
     if (isPhotoZoomed) {
-      photoPanStart.current = { pointerId: event.pointerId, x: event.clientX, y: event.clientY, baseX: photoPan.x, baseY: photoPan.y }
+      photoPanStart.current = {
+        pointerId: event.pointerId,
+        x: event.clientX,
+        y: event.clientY,
+        baseX: photoPan.x,
+        baseY: photoPan.y,
+      }
       setIsPhotoPanning(true)
     } else {
       photoPanStart.current = null
     }
   }
 
-  const movePhotoPan = (event: React.PointerEvent<HTMLButtonElement>) => {
+  const movePhotoPan = (event: React.PointerEvent<HTMLDivElement>) => {
     if (!photoPointers.current.has(event.pointerId)) return
     photoPointers.current.set(event.pointerId, { x: event.clientX, y: event.clientY })
+
     if (photoPointers.current.size >= 2 && photoPinchStart.current) {
       const [a, b] = Array.from(photoPointers.current.values()).slice(-2)
       const distance = Math.max(1, Math.hypot(b.x - a.x, b.y - a.y))
-      const nextScale = Math.max(1, Math.min(4, photoPinchStart.current.scale * distance / photoPinchStart.current.distance))
+      const nextScale = clamp((photoPinchStart.current.scale * distance) / photoPinchStart.current.distance, 1, 4)
       setPhotoScale(nextScale)
       setIsPhotoZoomed(nextScale > 1.01)
       photoDidPan.current = true
@@ -631,26 +831,39 @@ export default function App() {
         setPhotoPan({ x: 0, y: 0 })
       } else {
         const bounds = getPhotoPanBounds(nextScale)
-        setPhotoPan(current => ({ x: Math.max(bounds.minX, Math.min(bounds.maxX, current.x)), y: Math.max(bounds.minY, Math.min(bounds.maxY, current.y)) }))
+        setPhotoPan(current => ({
+          x: clamp(current.x, bounds.minX, bounds.maxX),
+          y: clamp(current.y, bounds.minY, bounds.maxY),
+        }))
       }
       return
     }
+
     const start = photoPanStart.current
     if (!isPhotoZoomed || !start || start.pointerId !== event.pointerId) return
     const dx = event.clientX - start.x
     const dy = event.clientY - start.y
     if (Math.abs(dx) + Math.abs(dy) > 4) photoDidPan.current = true
     const bounds = getPhotoPanBounds(photoScale)
-    setPhotoPan({ x: Math.max(bounds.minX, Math.min(bounds.maxX, start.baseX + dx)), y: Math.max(bounds.minY, Math.min(bounds.maxY, start.baseY + dy)) })
+    setPhotoPan({
+      x: clamp(start.baseX + dx, bounds.minX, bounds.maxX),
+      y: clamp(start.baseY + dy, bounds.minY, bounds.maxY),
+    })
   }
 
-  const endPhotoPan = (event: React.PointerEvent<HTMLButtonElement>) => {
+  const endPhotoPan = (event: React.PointerEvent<HTMLDivElement>) => {
     photoPointers.current.delete(event.pointerId)
     if (photoPinchStart.current) {
       photoPinchStart.current = null
       const remaining = Array.from(photoPointers.current.entries())[0]
       if (remaining && isPhotoZoomed) {
-        photoPanStart.current = { pointerId: remaining[0], x: remaining[1].x, y: remaining[1].y, baseX: photoPan.x, baseY: photoPan.y }
+        photoPanStart.current = {
+          pointerId: remaining[0],
+          x: remaining[1].x,
+          y: remaining[1].y,
+          baseX: photoPan.x,
+          baseY: photoPan.y,
+        }
         setIsPhotoPanning(true)
       } else {
         photoPanStart.current = null
@@ -660,6 +873,27 @@ export default function App() {
       photoPanStart.current = null
       if (photoPointers.current.size === 0) setIsPhotoPanning(false)
     }
+  }
+
+  const togglePhotoZoomAt = (clientX?: number, clientY?: number) => {
+    if (isPhotoZoomed) {
+      setIsPhotoZoomed(false)
+      setPhotoScale(1)
+      setPhotoPan({ x: 0, y: 0 })
+      setPhotoZoomOrigin('50% 50%')
+      return
+    }
+    const rect = photoImageRef.current?.getBoundingClientRect()
+    if (rect && clientX !== undefined && clientY !== undefined) {
+      const x = ((clientX - rect.left) / rect.width) * 100
+      const y = ((clientY - rect.top) / rect.height) * 100
+      setPhotoZoomOrigin(`${clamp(x, 0, 100)}% ${clamp(y, 0, 100)}%`)
+    } else {
+      setPhotoZoomOrigin('50% 50%')
+    }
+    setPhotoPan({ x: 0, y: 0 })
+    setIsPhotoZoomed(true)
+    setPhotoScale(2.2)
   }
 
   const avatarStyle = { borderRadius: '1.5rem' }
@@ -673,7 +907,12 @@ export default function App() {
             <div className="profile-copy">
               <h1>{profile.name}</h1>
               <p>{profile.bio}</p>
-              <div className="profile-meta"><span>SOFTWARE DE VENTAS</span><span>MARKETING</span><span>DISEÑO DE APPS</span><span>DESARROLLO DE PRODUCTOS</span></div>
+              <div className="profile-meta">
+                <span>SOFTWARE DE VENTAS</span>
+                <span>MARKETING</span>
+                <span>DISEÑO DE APPS</span>
+                <span>DESARROLLO DE PRODUCTOS</span>
+              </div>
             </div>
             <div className="profile-avatar" style={avatarStyle}>
               <img src={profile.avatarUrl} alt={profile.name} />
@@ -681,6 +920,7 @@ export default function App() {
             </div>
             <span className="eyebrow hero-status"><span className="status-dot" /> Disponible para colaborar</span>
           </header>
+
           <div className="social-grid">
             {sortedBlocks.map((block, index) => (
               <div key={block.id} className="social-cell" style={{ animationDelay: `${index * 90}ms` }}>
@@ -688,98 +928,132 @@ export default function App() {
               </div>
             ))}
           </div>
-          <span className="gallery-kicker">Ingresa en nuestras redes para ver cómo trabjamos día a día</span>
+
+          <span className="gallery-kicker">Ingresa en nuestras redes para ver cómo trabajamos día a día</span>
+
           <section className="gallery-section" aria-label="Galería de fotos">
             <div className="gallery-heading">
-              <div><h2>NUESTROS PRODUCTOS y SERVICIOS</h2><p className="gallery-subtitle">Haz clic para más detalles</p></div>
-              <span className="gallery-count">ver 6</span>
+              <div>
+                <h2>NUESTROS PRODUCTOS y SERVICIOS</h2>
+                <p className="gallery-subtitle">Haz clic para más detalles</p>
+              </div>
+              <span className="gallery-count">ver {galleryPhotos.length}</span>
             </div>
+
             <div
+              ref={galleryWindowRef}
               className="gallery-window"
               onPointerDown={startGalleryDrag}
-              onPointerMove={moveGalleryDrag}
-              onPointerUp={endGalleryDrag}
-              onPointerCancel={endGalleryDrag}
             >
               <div className="gallery-track" ref={galleryTrackRef}>
-                  {[0, 1, 2].map(copyIndex => (
-                    <div
-                      className="gallery-sequence"
-                      key={`gallery-sequence-${copyIndex}`}
-                      ref={copyIndex === 0 ? gallerySequenceRef : undefined}
-                      aria-hidden={copyIndex !== 1}
-                    >
-                      {galleryPhotos.map((photo, index) => (
-                        <button
-                          className="gallery-card"
-                          key={`${photo.local}-${copyIndex}`}
-                          data-gallery-index={index}
-                          type="button"
-                          aria-label={`Ampliar foto: ${photo.caption}`}
-                          tabIndex={copyIndex === 1 ? 0 : -1}
-                          onClick={() => {
-                            if (performance.now() >= galleryClickBlockedUntilRef.current) openGalleryPhoto(photo)
-                          }}
-                        >
-                          <img src={photo.local} alt={photo.alt} loading="eager" />
-                          <span className="gallery-caption">{photo.caption}</span>
-                        </button>
-                      ))}
+                {gallerySlots.map(({ photo, photoIndex, copyIndex, slotIndex }) => (
+                  <button
+                    key={`${photo.local}-${copyIndex}`}
+                    ref={el => { galleryCardRefs.current[slotIndex] = el }}
+                    className="gallery-card"
+                    type="button"
+                    aria-hidden={copyIndex !== 0}
+                    tabIndex={copyIndex === 0 ? 0 : -1}
+                    aria-label={`Ampliar foto: ${photo.caption}`}
+                    onClick={() => {
+                      if (performance.now() >= galleryClickBlockedUntilRef.current) {
+                        openGalleryPhoto(photo)
+                      }
+                    }}
+                  >
+                    <div className="gallery-media">
+                      <img
+                        ref={copyIndex === 0 ? (el => { galleryImgRefs.current[photoIndex] = el }) : undefined}
+                        src={photo.local}
+                        alt={photo.alt}
+                        loading="eager"
+                        decoding="async"
+                        draggable={false}
+                        onLoad={event => handleGalleryImageLoad(photoIndex, event.currentTarget)}
+                      />
                     </div>
-                  ))}
+                    <span className="gallery-caption">{photo.caption}</span>
+                  </button>
+                ))}
               </div>
             </div>
           </section>
         </section>
+
         <a className="contact-download catalog-link" href="https://wa.me/c/5493878595554" target="_blank" rel="noopener noreferrer">
           <span>PERSONALICEMOS MI PRODUCTO</span>
         </a>
+
         {activePhoto && (
-          <div className="photo-modal" role="dialog" aria-modal="true" aria-label={activePhoto.caption} onClick={() => { setActivePhoto(null); setIsPhotoZoomed(false); setPhotoScale(1); setIsPhotoPanning(false); setPhotoPan({ x: 0, y: 0 }); setPhotoZoomOrigin('50% 50%'); photoPointers.current.clear(); photoPinchStart.current = null }}>
-            <button className="photo-modal-close" type="button" aria-label="Cerrar foto" onClick={() => { setActivePhoto(null); setIsPhotoZoomed(false); setPhotoScale(1); setIsPhotoPanning(false); setPhotoPan({ x: 0, y: 0 }); setPhotoZoomOrigin('50% 50%'); photoPointers.current.clear(); photoPinchStart.current = null }}>×</button>
+          <div
+            className="photo-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-label={activePhoto.caption}
+            onClick={closeActivePhoto}
+          >
+            <button
+              className="photo-modal-close"
+              type="button"
+              aria-label="Cerrar foto"
+              onClick={closeActivePhoto}
+            >
+              ×
+            </button>
+
             <div className="photo-modal-content" onClick={event => event.stopPropagation()}>
               <div className="photo-modal-viewport" ref={photoViewportRef}>
-                <button
-                  type="button"
-                        className={`photo-modal-image${isPhotoZoomed ? ' is-zoomed' : ''}${isPhotoPanning ? ' is-panning' : ''}`}
+                <div
+                  role="button"
+                  tabIndex={0}
+                  className={`photo-modal-image${isPhotoZoomed ? ' is-zoomed' : ''}${isPhotoPanning ? ' is-panning' : ''}`}
                   aria-label={isPhotoZoomed ? 'Reducir imagen' : 'Ampliar imagen'}
                   onPointerDown={startPhotoPan}
                   onPointerMove={movePhotoPan}
                   onPointerUp={endPhotoPan}
                   onPointerCancel={endPhotoPan}
+                  onKeyDown={event => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                      event.preventDefault()
+                      togglePhotoZoomAt()
+                    }
+                  }}
                   onClick={event => {
                     if (photoDidPan.current) {
                       photoDidPan.current = false
                       return
                     }
                     const imageRect = photoImageRef.current?.getBoundingClientRect()
-                    if (event.detail !== 0 && imageRect && (event.clientX < imageRect.left || event.clientX > imageRect.right || event.clientY < imageRect.top || event.clientY > imageRect.bottom)) return
-                    if (isPhotoZoomed) {
-                      setIsPhotoZoomed(false)
-                      setPhotoScale(1)
-                      setPhotoPan({ x: 0, y: 0 })
-                      setPhotoZoomOrigin('50% 50%')
-                    } else {
-                      const rect = photoImageRef.current?.getBoundingClientRect() || event.currentTarget.getBoundingClientRect()
-                      const x = event.detail === 0 ? 50 : ((event.clientX - rect.left) / rect.width) * 100
-                      const y = event.detail === 0 ? 50 : ((event.clientY - rect.top) / rect.height) * 100
-                      setPhotoZoomOrigin(`${Math.max(0, Math.min(100, x))}% ${Math.max(0, Math.min(100, y))}%`)
-                      setPhotoPan({ x: 0, y: 0 })
-                      setIsPhotoZoomed(true)
-                      setPhotoScale(2.2)
+                    if (
+                      event.detail !== 0 &&
+                      imageRect &&
+                      (event.clientX < imageRect.left ||
+                        event.clientX > imageRect.right ||
+                        event.clientY < imageRect.top ||
+                        event.clientY > imageRect.bottom)
+                    ) {
+                      return
                     }
+                    togglePhotoZoomAt(
+                      event.detail === 0 ? undefined : event.clientX,
+                      event.detail === 0 ? undefined : event.clientY
+                    )
                   }}
                 >
                   <img
                     ref={photoImageRef}
                     className={`photo-modal-photo${isPhotoPanning ? ' is-panning' : ''}`}
-                    style={{ transformOrigin: photoZoomOrigin, transform: `translate3d(${photoPan.x}px, ${photoPan.y}px, 0) scale(${photoScale})` }}
+                    style={{
+                      transformOrigin: photoZoomOrigin,
+                      transform: `translate3d(${photoPan.x}px, ${photoPan.y}px, 0) scale(${photoScale})`,
+                    }}
                     src={activePhoto.local}
                     alt={activePhoto.alt}
                     draggable={false}
                   />
-                </button>
+                </div>
               </div>
+
               <div className="photo-modal-details">
                 <div className="photo-modal-caption">{activePhoto.caption}</div>
                 <p className="photo-modal-comment">{activePhoto.comment}</p>
@@ -787,10 +1061,14 @@ export default function App() {
             </div>
           </div>
         )}
-        <footer className="site-footer"><span>CONTACTANOS YA</span><a className="footer-credit" href="https://juan-jesus-bento-vercel.vercel.app/">Desarrollado por {profile.name}</a></footer>
+
+        <footer className="site-footer">
+          <span>CONTACTANOS YA</span>
+          <a className="footer-credit" href="https://juan-jesus-bento-vercel.vercel.app/">
+            Desarrollado por {profile.name}
+          </a>
+        </footer>
       </main>
     </div>
   )
 }
-
-
