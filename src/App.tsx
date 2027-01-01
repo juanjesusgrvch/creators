@@ -411,8 +411,9 @@ export default function App() {
   const galleryGroupWidthRef = useRef(0)
   const galleryPointerDownRef = useRef(false)
   const galleryIsDraggingRef = useRef(false)
+  const galleryInertiaVxRef = useRef(0)
   const galleryClickBlockedUntilRef = useRef(0)
-  const galleryDragStart = useRef<{ pointerId: number; x: number; startOffset: number } | null>(null)
+  const galleryDragStart = useRef<{ pointerId: number; x: number; startOffset: number; lastX: number; lastAt: number; vx: number } | null>(null)
   const [activePhoto, setActivePhoto] = useState<(typeof galleryPhotos)[number] | null>(null)
   const [isPhotoZoomed, setIsPhotoZoomed] = useState(false)
   const [isPhotoPanning, setIsPhotoPanning] = useState(false)
@@ -458,8 +459,15 @@ export default function App() {
       const deltaTime = Math.min(50, Math.max(0, time - lastFrameTime))
       lastFrameTime = time
       const groupWidth = galleryGroupWidthRef.current
+      if (prefersReducedMotion.matches) galleryInertiaVxRef.current = 0
       if (!galleryPointerDownRef.current && !prefersReducedMotion.matches && groupWidth > 0) {
-        galleryOffsetRef.current = wrapCenteredOffset(galleryOffsetRef.current - 42 * deltaTime / 1000, groupWidth)
+        if (Math.abs(galleryInertiaVxRef.current) >= 18) {
+          galleryOffsetRef.current = wrapCenteredOffset(galleryOffsetRef.current + galleryInertiaVxRef.current * deltaTime / 1000, groupWidth)
+          galleryInertiaVxRef.current *= Math.exp(-deltaTime / 300)
+        } else {
+          galleryInertiaVxRef.current = 0
+          galleryOffsetRef.current = wrapCenteredOffset(galleryOffsetRef.current - 42 * deltaTime / 1000, groupWidth)
+        }
       }
       paintTrack()
       animationFrame = window.requestAnimationFrame(animate)
@@ -488,14 +496,22 @@ export default function App() {
 
   const startGalleryDrag = (event: React.PointerEvent<HTMLDivElement>) => {
     if (event.pointerType === 'mouse' && event.button !== 0) return
-    galleryDragStart.current = { pointerId: event.pointerId, x: event.clientX, startOffset: galleryOffsetRef.current }
+    galleryInertiaVxRef.current = 0
+    galleryDragStart.current = { pointerId: event.pointerId, x: event.clientX, startOffset: galleryOffsetRef.current, lastX: event.clientX, lastAt: performance.now(), vx: 0 }
     galleryPointerDownRef.current = true
     galleryIsDraggingRef.current = false
   }
 
   const moveGalleryDrag = (event: React.PointerEvent<HTMLDivElement>) => {
     if (!galleryDragStart.current || galleryDragStart.current.pointerId !== event.pointerId) return
-    const distance = event.clientX - galleryDragStart.current.x
+    const drag = galleryDragStart.current
+    const distance = event.clientX - drag.x
+    const now = performance.now()
+    const elapsed = Math.max(1, now - drag.lastAt)
+    const sampledVx = (event.clientX - drag.lastX) / elapsed * 1000
+    drag.vx = drag.vx * .65 + sampledVx * .35
+    drag.lastX = event.clientX
+    drag.lastAt = now
     if (Math.abs(distance) > 8 && !galleryIsDraggingRef.current) {
       galleryIsDraggingRef.current = true
       event.currentTarget.classList.add('is-dragging')
@@ -503,7 +519,7 @@ export default function App() {
     }
     if (galleryIsDraggingRef.current) {
       const groupWidth = galleryGroupWidthRef.current
-      galleryOffsetRef.current = wrapCenteredOffset(galleryDragStart.current.startOffset + distance, groupWidth)
+      galleryOffsetRef.current = wrapCenteredOffset(drag.startOffset + distance, groupWidth)
       if (galleryTrackRef.current) galleryTrackRef.current.style.transform = `translate3d(${galleryOffsetRef.current}px, 0, 0)`
     }
   }
@@ -511,11 +527,15 @@ export default function App() {
   const endGalleryDrag = (event: React.PointerEvent<HTMLDivElement>) => {
     if (!galleryDragStart.current || galleryDragStart.current.pointerId !== event.pointerId) return
     const didDrag = galleryIsDraggingRef.current
+    const releaseVx = galleryDragStart.current.vx
     galleryDragStart.current = null
     galleryPointerDownRef.current = false
     galleryIsDraggingRef.current = false
     event.currentTarget.classList.remove('is-dragging')
-    if (event.type === 'pointercancel') return
+    if (event.type === 'pointercancel') {
+      galleryInertiaVxRef.current = 0
+      return
+    }
     if (!didDrag) {
       if (event.target === event.currentTarget) {
         const hit = document.elementFromPoint(event.clientX, event.clientY)?.closest<HTMLButtonElement>('[data-gallery-index]')
@@ -524,6 +544,7 @@ export default function App() {
       }
       return
     }
+    galleryInertiaVxRef.current = Math.max(-480, Math.min(480, releaseVx))
     galleryClickBlockedUntilRef.current = performance.now() + 250
   }
 
