@@ -423,11 +423,11 @@ export default function App() {
     if (!track || !sequence) return
 
     const updateDuration = () => {
-      const loopWidth = sequence.getBoundingClientRect().width
-      const fallbackDuration = 42
-      const duration = Number.isFinite(loopWidth) && loopWidth >= 120
-        ? Math.max(24, loopWidth / 42)
-        : fallbackDuration
+      const measuredWidth = sequence.getBoundingClientRect().width
+      const hasValidWidth = Number.isFinite(measuredWidth) && measuredWidth >= 120
+      const loopWidth = hasValidWidth ? measuredWidth : 1600
+      const duration = hasValidWidth ? Math.max(24, loopWidth / 42) : 42
+      track.style.setProperty('--marquee-distance', `${loopWidth}px`)
       track.style.setProperty('--gallery-duration', `${duration}s`)
     }
 
@@ -514,7 +514,7 @@ export default function App() {
       const animation = track?.getAnimations()[0]
       const duration = animation?.effect?.getTiming().duration
       if (track && animation && typeof duration === 'number' && typeof animation.currentTime === 'number') {
-        const loopWidth = track.getBoundingClientRect().width / 2
+        const loopWidth = gallerySequenceRef.current?.getBoundingClientRect().width || track.getBoundingClientRect().width / 2
         animation.currentTime = ((animation.currentTime - releaseOffset / loopWidth * duration) % duration + duration) % duration
       }
       if (layer) {
