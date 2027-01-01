@@ -395,15 +395,24 @@ const galleryPhotos = [
   { local: '/images/soporte-redes.jpeg', alt: 'Soporte Redes Sociales', caption: 'Soporte de Escritorio Personalizable', comment: 'Diseño de soporte para identificar al Local. Se implementa el Sistema de Reseñas para que los clientes puedan dejar una opinión. Integrado con un chip NFC y código QR que enlaza al Sofware u otro destino. Completamente personalizable para redireccionar a cualquier red social o Menú digital.'},
 ]
 
+const wrapOffset = (value: number, period: number) => {
+  if (!period || period <= 0) return 0
+  const wrapped = ((value % period) + period) % period
+  return wrapped === 0 ? 0 : wrapped - period
+}
+
+const wrapCenteredOffset = (value: number, period: number) => period > 0 ? -period + wrapOffset(value, period) : 0
+
 export default function App() {
   useAnalytics()
-  const galleryLayerRef = useRef<HTMLDivElement>(null)
   const galleryTrackRef = useRef<HTMLDivElement>(null)
   const gallerySequenceRef = useRef<HTMLDivElement>(null)
-  const galleryDragStart = useRef<{ pointerId: number; x: number; startOffset: number; lastX: number; lastAt: number; velocity: number } | null>(null)
-  const galleryDidDrag = useRef(false)
-  const galleryResumeTimer = useRef<number | undefined>(undefined)
-  const galleryCommitTimer = useRef<number | undefined>(undefined)
+  const galleryOffsetRef = useRef(0)
+  const galleryGroupWidthRef = useRef(0)
+  const galleryPointerDownRef = useRef(false)
+  const galleryIsDraggingRef = useRef(false)
+  const galleryClickBlockedUntilRef = useRef(0)
+  const galleryDragStart = useRef<{ pointerId: number; x: number; startOffset: number } | null>(null)
   const [activePhoto, setActivePhoto] = useState<(typeof galleryPhotos)[number] | null>(null)
   const [isPhotoZoomed, setIsPhotoZoomed] = useState(false)
   const [isPhotoPanning, setIsPhotoPanning] = useState(false)
@@ -422,22 +431,49 @@ export default function App() {
     const sequence = gallerySequenceRef.current
     if (!track || !sequence) return
 
-    const updateDuration = () => {
-      const measuredWidth = sequence.getBoundingClientRect().width
-      const hasValidWidth = Number.isFinite(measuredWidth) && measuredWidth >= 120
-      const loopWidth = hasValidWidth ? measuredWidth : 1600
-      const duration = hasValidWidth ? Math.max(24, loopWidth / 42) : 42
-      track.style.setProperty('--marquee-distance', `${loopWidth}px`)
-      track.style.setProperty('--gallery-duration', `${duration}s`)
+    let animationFrame = 0
+    let lastFrameTime = 0
+
+    const paintTrack = () => {
+      track.style.transform = `translate3d(${galleryOffsetRef.current}px, 0, 0)`
     }
 
-    updateDuration()
-    const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(updateDuration) : undefined
+    const updateGroupWidth = () => {
+      const measuredWidth = sequence.getBoundingClientRect().width
+      if (!Number.isFinite(measuredWidth) || measuredWidth <= 0) return
+
+      const previousWidth = galleryGroupWidthRef.current
+      let phase = 0
+      if (previousWidth > 0) {
+        phase = (((-galleryOffsetRef.current - previousWidth) % previousWidth) + previousWidth) % previousWidth / previousWidth
+      }
+      galleryGroupWidthRef.current = measuredWidth
+      galleryOffsetRef.current = -measuredWidth - phase * measuredWidth
+      paintTrack()
+    }
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const animate = (time: number) => {
+      if (lastFrameTime === 0) lastFrameTime = time
+      const deltaTime = Math.min(50, Math.max(0, time - lastFrameTime))
+      lastFrameTime = time
+      const groupWidth = galleryGroupWidthRef.current
+      if (!galleryPointerDownRef.current && !prefersReducedMotion.matches && groupWidth > 0) {
+        galleryOffsetRef.current = wrapCenteredOffset(galleryOffsetRef.current - 42 * deltaTime / 1000, groupWidth)
+      }
+      paintTrack()
+      animationFrame = window.requestAnimationFrame(animate)
+    }
+
+    updateGroupWidth()
+    animationFrame = window.requestAnimationFrame(animate)
+    const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(updateGroupWidth) : undefined
     observer?.observe(sequence)
-    window.addEventListener('resize', updateDuration)
+    window.addEventListener('resize', updateGroupWidth)
     return () => {
+      window.cancelAnimationFrame(animationFrame)
       observer?.disconnect()
-      window.removeEventListener('resize', updateDuration)
+      window.removeEventListener('resize', updateGroupWidth)
     }
   }, [])
 
@@ -452,51 +488,35 @@ export default function App() {
 
   const startGalleryDrag = (event: React.PointerEvent<HTMLDivElement>) => {
     if (event.pointerType === 'mouse' && event.button !== 0) return
-    if (galleryResumeTimer.current !== undefined) window.clearTimeout(galleryResumeTimer.current)
-    if (galleryCommitTimer.current !== undefined) window.clearTimeout(galleryCommitTimer.current)
-    const layer = galleryLayerRef.current
-    const currentTransform = layer ? window.getComputedStyle(layer).transform : 'none'
-    const startOffset = currentTransform === 'none' ? 0 : new DOMMatrixReadOnly(currentTransform).m41
-    galleryDragStart.current = { pointerId: event.pointerId, x: event.clientX, startOffset, lastX: event.clientX, lastAt: performance.now(), velocity: 0 }
-    galleryDidDrag.current = false
-    event.currentTarget.classList.add('is-dragging')
-    if (galleryTrackRef.current) galleryTrackRef.current.style.animationPlayState = 'paused'
-    if (layer) {
-      layer.style.transition = 'none'
-      layer.style.transform = `translate3d(${startOffset}px, 0, 0)`
-    }
+    galleryDragStart.current = { pointerId: event.pointerId, x: event.clientX, startOffset: galleryOffsetRef.current }
+    galleryPointerDownRef.current = true
+    galleryIsDraggingRef.current = false
   }
 
   const moveGalleryDrag = (event: React.PointerEvent<HTMLDivElement>) => {
     if (!galleryDragStart.current || galleryDragStart.current.pointerId !== event.pointerId) return
     const distance = event.clientX - galleryDragStart.current.x
-    const now = performance.now()
-    const elapsed = Math.max(1, now - galleryDragStart.current.lastAt)
-    galleryDragStart.current.velocity = (event.clientX - galleryDragStart.current.lastX) / elapsed
-    galleryDragStart.current.lastX = event.clientX
-    galleryDragStart.current.lastAt = now
-    if (Math.abs(distance) > 12 && !galleryDidDrag.current) {
-      galleryDidDrag.current = true
+    if (Math.abs(distance) > 8 && !galleryIsDraggingRef.current) {
+      galleryIsDraggingRef.current = true
+      event.currentTarget.classList.add('is-dragging')
       event.currentTarget.setPointerCapture(event.pointerId)
     }
-    if (galleryLayerRef.current) galleryLayerRef.current.style.transform = `translate3d(${galleryDragStart.current.startOffset + distance}px, 0, 0)`
+    if (galleryIsDraggingRef.current) {
+      const groupWidth = galleryGroupWidthRef.current
+      galleryOffsetRef.current = wrapCenteredOffset(galleryDragStart.current.startOffset + distance, groupWidth)
+      if (galleryTrackRef.current) galleryTrackRef.current.style.transform = `translate3d(${galleryOffsetRef.current}px, 0, 0)`
+    }
   }
 
   const endGalleryDrag = (event: React.PointerEvent<HTMLDivElement>) => {
     if (!galleryDragStart.current || galleryDragStart.current.pointerId !== event.pointerId) return
-    const drag = galleryDragStart.current
-    const distance = event.clientX - drag.x
-    const didDrag = galleryDidDrag.current
+    const didDrag = galleryIsDraggingRef.current
     galleryDragStart.current = null
+    galleryPointerDownRef.current = false
+    galleryIsDraggingRef.current = false
     event.currentTarget.classList.remove('is-dragging')
-    const layer = galleryLayerRef.current
-    const track = galleryTrackRef.current
+    if (event.type === 'pointercancel') return
     if (!didDrag) {
-      if (layer) {
-        layer.style.transition = 'none'
-        layer.style.transform = 'translate3d(0, 0, 0)'
-      }
-      if (track) track.style.animationPlayState = ''
       if (event.target === event.currentTarget) {
         const hit = document.elementFromPoint(event.clientX, event.clientY)?.closest<HTMLButtonElement>('[data-gallery-index]')
         const photoIndex = Number(hit?.dataset.galleryIndex)
@@ -504,30 +524,7 @@ export default function App() {
       }
       return
     }
-    const velocityProjection = Math.max(-160, Math.min(160, drag.velocity * 150))
-    const releaseOffset = drag.startOffset + distance + velocityProjection
-    if (layer) {
-      layer.style.transition = 'transform 520ms cubic-bezier(.18,.9,.32,1.18)'
-      layer.style.transform = `translate3d(${releaseOffset}px, 0, 0)`
-    }
-    galleryCommitTimer.current = window.setTimeout(() => {
-      const animation = track?.getAnimations()[0]
-      const duration = animation?.effect?.getTiming().duration
-      if (track && animation && typeof duration === 'number' && typeof animation.currentTime === 'number') {
-        const loopWidth = gallerySequenceRef.current?.getBoundingClientRect().width || track.getBoundingClientRect().width / 2
-        animation.currentTime = ((animation.currentTime - releaseOffset / loopWidth * duration) % duration + duration) % duration
-      }
-      if (layer) {
-        layer.style.transition = 'none'
-        layer.style.transform = 'translate3d(0, 0, 0)'
-      }
-      galleryCommitTimer.current = undefined
-    }, 530)
-    window.setTimeout(() => { galleryDidDrag.current = false }, 0)
-    galleryResumeTimer.current = window.setTimeout(() => {
-      if (galleryTrackRef.current) galleryTrackRef.current.style.animationPlayState = ''
-      galleryResumeTimer.current = undefined
-    }, 600)
+    galleryClickBlockedUntilRef.current = performance.now() + 250
   }
 
   const getPhotoPanBounds = (scale: number, origin = photoZoomOrigin) => {
@@ -683,14 +680,13 @@ export default function App() {
               onPointerUp={endGalleryDrag}
               onPointerCancel={endGalleryDrag}
             >
-              <div className="gallery-drag-layer" ref={galleryLayerRef}>
-                <div className="gallery-track" ref={galleryTrackRef}>
-                  {[0, 1].map(copyIndex => (
+              <div className="gallery-track" ref={galleryTrackRef}>
+                  {[0, 1, 2].map(copyIndex => (
                     <div
                       className="gallery-sequence"
                       key={`gallery-sequence-${copyIndex}`}
                       ref={copyIndex === 0 ? gallerySequenceRef : undefined}
-                      aria-hidden={copyIndex === 1}
+                      aria-hidden={copyIndex !== 1}
                     >
                       {galleryPhotos.map((photo, index) => (
                         <button
@@ -699,9 +695,9 @@ export default function App() {
                           data-gallery-index={index}
                           type="button"
                           aria-label={`Ampliar foto: ${photo.caption}`}
-                          tabIndex={copyIndex === 1 ? -1 : 0}
+                          tabIndex={copyIndex === 1 ? 0 : -1}
                           onClick={() => {
-                            if (!galleryDidDrag.current) openGalleryPhoto(photo)
+                            if (performance.now() >= galleryClickBlockedUntilRef.current) openGalleryPhoto(photo)
                           }}
                         >
                           <img src={photo.local} alt={photo.alt} loading="eager" />
@@ -710,7 +706,6 @@ export default function App() {
                       ))}
                     </div>
                   ))}
-                </div>
               </div>
             </div>
           </section>
