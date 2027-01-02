@@ -341,7 +341,7 @@ const profile = {
 }
 
 const blocks: BlockData[] = [
-  { id: 'jg54gyxoy', type: BlockType.SOCIAL, title: 'WhatsApp', content: 'https://wa.me/%2B5493878595554', colSpan: 2, rowSpan: 1, color: 'bg-emerald-500', textColor: 'text-brand', gridColumn: 1, gridRow: 1, socialPlatform: 'whatsapp', socialHandle: '+5493878595554', subtext: '+5493878595554' },
+  { id: 'jg54gyxoy', type: BlockType.SOCIAL, title: 'WhatsApp', content: 'https://wa.me/%2B5493878595719', colSpan: 2, rowSpan: 1, color: 'bg-emerald-500', textColor: 'text-brand', gridColumn: 1, gridRow: 1, socialPlatform: 'whatsapp', socialHandle: '+5493878595719', subtext: '+5493878595719' },
   { id: 'k2kiuetri', type: BlockType.SOCIAL, title: 'TikTok', content: 'https://www.tiktok.com/@creators.485', colSpan: 1, rowSpan: 1, color: 'bg-blue-500', textColor: 'text-brand', gridColumn: 1, gridRow: 2, socialPlatform: 'tiktok', socialHandle: 'creators.485', subtext: '@creators.485' },
   { id: '4iko14fpg', type: BlockType.SOCIAL, title: 'Instagram', content: 'https://www.instagram.com/creators.srv/', colSpan: 1, rowSpan: 1, color: 'bg-red-500', textColor: 'text-white', gridColumn: 2, gridRow: 2, socialPlatform: 'instagram', socialHandle: 'creators.srv', subtext: '@creators.srv' },
 ]
@@ -980,7 +980,7 @@ export default function App() {
           </section>
         </section>
 
-        <a className="contact-download catalog-link" href="https://wa.me/c/5493878595554" target="_blank" rel="noopener noreferrer">
+        <a className="contact-download catalog-link" href="https://wa.me/c/5493878595719" target="_blank" rel="noopener noreferrer">
           <span>PERSONALICEMOS MI PRODUCTO</span>
         </a>
 
